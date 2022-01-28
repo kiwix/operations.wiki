@@ -16,6 +16,7 @@ While the setup and general maintenance of the Cluster is done using `kubectl`, 
 - Has a Cluster Explorer (similar to k8s dashboard)
 - Doesn't create storageclasses automatically
 - Installs itself using script as well
+- https://rancher.com/products/rancher
 
 ## Kubeapps
 
@@ -24,6 +25,7 @@ While the setup and general maintenance of the Cluster is done using `kubectl`, 
 - Displays some installed-app related info
 - Very limited info and no management beyond deploy/upgrade of resources
 - Most an helm catalog GUI
+- https://kubeapps.com/
 
 ## Lens
 
@@ -36,6 +38,14 @@ While the setup and general maintenance of the Cluster is done using `kubectl`, 
   - Restarting or scaling apps
   - Viewing and changing everything (secret, pods, roles, etc)
 - Can display metrics, should the Cluster be using Prometheus
+- https://k8slens.dev
+
+## Octant
+
+- Web UI
+- Nice and complete visualizer over all of kubectl's resources
+- Doesn't provide edits nor actions
+- https://octant.dev/
 
 ---
 
