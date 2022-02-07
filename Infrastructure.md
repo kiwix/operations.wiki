@@ -4,8 +4,8 @@ This is an **overview** with high level information. Actual implementation may d
 - A managed Kubernetes ([Kosmos by Scaleway](https://www.scaleway.com/en/kubernetes-kosmos/)) in `PAR` Availability Zone
  - with an nginx Ingress
 - an [existing] [`DEV-1-S` Elements Instance](https://www.scaleway.com/en/virtual-instances/development/) at `PAR1` for *bastion*.
-- a [new] [`START-2-M-SSD` Dedibox](https://www.scaleway.com/fr/dedibox/start/start-2-m-sata/) for *stats* node on `DCx`. Could become an `EM-A210R-SATA` once avail.
-- a [new] [`PRO-5-S` Dedibox](https://www.scaleway.com/fr/dedibox/start/pro-5-s/) for *services* node on `DCx`.
+- a [new] [`START-2-M-SSD` Dedibox](https://www.scaleway.com/fr/dedibox/start/start-2-m-ssd/) for *stats* node on `DCx`. Could become an `EM-A210R-SATA` once avail.
+- a [new] [`PRO-5-S` Dedibox](https://www.scaleway.com/en/dedibox/pro/pro-5-s/) for *services* node on `DCx`.
 - a [new] [`B311-X-SATA` Elastic Metal](https://www.scaleway.com/en/elastic-metal/beryllium/) at `PAR2` for *storage* node. Will be moved to [`STORE-2-M` Dedibox](https://www.scaleway.com/fr/dedibox/store/store-2-m/) once avail.
 - 
 
