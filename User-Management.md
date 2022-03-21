@@ -17,10 +17,16 @@ It's [possible to reset the admin token](https://developers.scaleway.com/en/prod
 
 ### Create Certificate
 
+_Note:_ you'll need the cluster's CA certificate to prepare the kubeconfig. This is done once
+
+```bash
+# download the cluster's CA cert
+kubectl get configmap kube-root-ca.crt -o json |jq -r '.data."ca.crt"' > ca.crt
+```
+
 ```bash
 # fill-out
 CLUSTERURL=https://some-id.api.k8s.fr-par.scw.cloud:6443
-NAMESPACE=default
 USERNAME=some-username
 GROUPNAME=group-a
 CERTIFICATE_NAME=user-$USERNAME
@@ -59,7 +65,7 @@ kubectl get csr $CERTIFICATE_NAME -o jsonpath='{.status.certificate}' | base64 -
 ```bash
 CONFIGNAME=kiwix-$USERNAME.config
 kubectl config --kubeconfig $CONFIGNAME set-credentials $USERNAME --client-key=$KEY_FILE --client-certificate=$CRT_FILE --embed-certs=true
-# Client CA Certificate to download first
+
 kubectl config --kubeconfig $CONFIGNAME set-cluster kiwix --embed-certs --certificate-authority=ca.crt --server=$CLUSTERURL
 kubectl config --kubeconfig $CONFIGNAME set-context $USERNAME@kiwix --cluster=kiwix --user=$USERNAME --namespace=$NAMESPACE
 kubectl config --kubeconfig $CONFIGNAME use-context $USERNAME@kiwix
