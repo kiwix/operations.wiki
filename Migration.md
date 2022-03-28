@@ -6,11 +6,11 @@
 | ✅ | drive.offspot.it | download-server | |
 | ✅ | stats.kiwix.org | download-server | `matomo-db`, `matomo-app`, `matomo-web`, `matomo-backup` |
 | ☑️ | CI ssh upload | download-server | |
-| ☑️ | ftpd | download-server |  |
+| ⁉️ | ftpd | download-server | DNS to change |
 | ☑️ | rsyncd | download-server | |
 | ☑️ | tmp.kiwix.org | download-server | |
 | ☑️ | download.openzim.org | download-server | |
-| ☑️ | mirror.download.kiwix.org | download-server | |
+| ⁉️ | mirror.download.kiwix.org | download-server | DNS to change |
 | ☑️ | library.kiwix.org | download-server | |
 | ☑️ | matomo-log-analytics-download | download-server | |
 | ☑️ | matomo-log-analytics-openzim | download-server | |
