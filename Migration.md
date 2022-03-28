@@ -1,0 +1,38 @@
+# Urgent
+
+| Status | Source | Service | Containers |
+| --- | --- | --- | --- |
+| ✅ | drive.farm.openzim.org | download-server | |
+| ✅ | drive.offspot.it | download-server | |
+| ✅ | stats.kiwix.org | download-server | `matomo-db`, `matomo-app`, `matomo-web`, `matomo-backup` |
+| ☑️ | ftpd | download-server |  |
+| ☑️ | rsyncd | download-server | |
+| ☑️ | tmp.kiwix.org | download-server | |
+| ☑️ | download.openzim.org | download-server | |
+| ☑️ | download.kiwix.org | download-server | |
+| ☑️ | library.kiwix.org | download-server | |
+| ☑️ | matomo-log-analytics-download | download-server | |
+| ☑️ | matomo-log-analytics-openzim | download-server | |
+| ☑️ | mirrorbrain-backup | download-server | |
+| ☑️ | mirrorbrain | download-server | `mirrorbrain-db`, `mirrorbrain-update`, `mirrorbrain-web` |
+| ☑️ | download-backup | download-server | ❓ Must sort-out backup strategy: keep single repo or not |
+| ☑️ | zimfarm-receiver | download-server | |
+
+
+# Non-urgent
+
+| Status | Source | Service | Containers |
+| --- | --- | --- | --- |
+| ✅ | pwa.kiwix.org | sloppy | |
+| ✅ | moz-extension.kiwix.org | sloppy | |
+| ☑️ | monitoring.openzim.org | download-server | |
+| ☑️ | dev.library.kiwix.org | download-server  | |
+| ☑️ | watcherbot | sloppy | |
+| ☑️ | wiki.kiwix.org | sloppy | |
+| ☑️ | wiki.openzim.org | sloppy | |
+| ☑️ | metrics.kiwix.org | sloppy | |
+| ☑️ | cms.openzim.org | sloppy | `cms-db`, `cms-app`, `cms-web`, `cms-backup` |
+| ☑️ | cardshop.hotspot.kiwix.org | sloppy | `scheduler`, `scheduler-mongo`, `scheduler-mongo-backup`, `manager`, `manager-mariadb`, `manager-mariadb-backup` |
+| ☑️ | farm.openzim.org | sloppy | `dispatcher`, `dispatcher-mongo`, `dispatcher-mongo-backup`, `ui` |
+| ☑️ | youzim.it | sloppy | `dispatcher`, `dispatcher-mongo`, `farm-ui`, `ui` |
+
