@@ -10,12 +10,12 @@
 | ☑️ | rsyncd | download-server | |
 | ☑️ | tmp.kiwix.org | download-server | |
 | ☑️ | download.openzim.org | download-server | |
-| ☑️ | download.kiwix.org | download-server | |
+| ☑️ | mirror.download.kiwix.org | download-server | |
 | ☑️ | library.kiwix.org | download-server | |
 | ☑️ | matomo-log-analytics-download | download-server | |
 | ☑️ | matomo-log-analytics-openzim | download-server | |
 | ☑️ | mirrorbrain-backup | download-server | |
-| ☑️ | mirrorbrain | download-server | `mirrorbrain-db`, `mirrorbrain-update`, `mirrorbrain-web` |
+| ☑️ | download.kiwix.org | download-server | `mirrorbrain-db`, `mirrorbrain-update`, `mirrorbrain-web` |
 | ☑️ | download-backup | download-server | ❓ Must sort-out backup strategy: keep single repo or not |
 | ☑️ | zimfarm-receiver | download-server | |
 
