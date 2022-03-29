@@ -9,7 +9,7 @@
 | ⁉️ | ftpd | download-server | DNS to change |
 | ⁉️ | rsyncd | download-server | DNS to change |
 | ☑️ | tmp.kiwix.org | download-server | |
-| ☑️ | download.openzim.org | download-server | |
+| ⁉️ | download.openzim.org | download-server | DNS to change |
 | ⁉️ | mirror.download.kiwix.org | download-server | DNS to change |
 | ☑️ | library.kiwix.org | download-server | |
 | ☑️ | matomo-log-analytics-download | download-server | |
