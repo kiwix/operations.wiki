@@ -17,7 +17,7 @@
 | ☑️ | mirrorbrain-backup | download-server | |
 | ☑️ | download.kiwix.org | download-server | `mirrorbrain-db`, `mirrorbrain-update`, `mirrorbrain-web` |
 | ☑️ | download-backup | download-server | ❓ Must sort-out backup strategy: keep single repo or not |
-| ☑️ | zimfarm-receiver | download-server | |
+| ⁉️ | zimfarm-receiver | download-server | DNS to change and UPLOAD_URI on zimfarm disp |
 
 
 # Non-urgent
