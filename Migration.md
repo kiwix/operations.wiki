@@ -8,7 +8,7 @@
 | ☑️ | CI ssh upload | download-server | |
 | ⁉️ | ftpd | download-server | DNS to change |
 | ⁉️ | rsyncd | download-server | DNS to change |
-| ☑️ | tmp.kiwix.org | download-server | |
+| ⁉️ | tmp.kiwix.org | download-server | DNS to change |
 | ⁉️ | download.openzim.org | download-server | DNS to change |
 | ⁉️ | mirror.download.kiwix.org | download-server | DNS to change |
 | ☑️ | library.kiwix.org | download-server | |
