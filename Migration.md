@@ -12,7 +12,7 @@
 | ⁉️ | download.openzim.org | download-server | DNS to change |
 | ⁉️ | mirror.download.kiwix.org | download-server | DNS to change |
 | ☑️ | library.kiwix.org | download-server | |
-| ☑️ | matomo-log-analytics-download | download-server | |
+| ⁉️ | matomo-log-analytics-download | download-server |  Needs logrotate |
 | ⁉️ | matomo-log-analytics-openzim | download-server | Needs logrotate (node-level [#3](https://github.com/kiwix/k8s/issues/3) ?) |
 | ☑️ | mirrorbrain-backup | download-server | |
 | ☑️ | download.kiwix.org | download-server | `mirrorbrain-db`, `mirrorbrain-update`, `mirrorbrain-web` |
