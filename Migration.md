@@ -13,7 +13,7 @@
 | ✅ | mirror.download.kiwix.org | download-server |  |
 | ☑️ | library.kiwix.org | download-server | |
 | ⁉️ | matomo-log-analytics-download | download-server |  Needs logrotate |
-| ⁉️ | matomo-log-analytics-openzim | download-server | Needs logrotate (node-level [#3](https://github.com/kiwix/k8s/issues/3) ?) |
+| ✅ | matomo-log-analytics-openzim | download-server | Needs logrotate (node-level [#3](https://github.com/kiwix/k8s/issues/3) ?) |
 | ☑️ | mirrorbrain-backup | download-server | |
 | ☑️ | download.kiwix.org | download-server | `mirrorbrain-db`, `mirrorbrain-update`, `mirrorbrain-web` |
 | ☑️ | download-backup | download-server | ❓ Must sort-out backup strategy: keep single repo or not |
