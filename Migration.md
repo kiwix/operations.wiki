@@ -5,7 +5,7 @@
 | ✅ | drive.farm.openzim.org | download-server | |
 | ✅ | drive.offspot.it | download-server | |
 | ✅ | stats.kiwix.org | download-server | `matomo-db`, `matomo-app`, `matomo-web`, `matomo-backup` |
-| ☑️ | CI ssh upload | download-server | |
+| ✅ | CI dropbox | download-server | |
 | ⁉️ | ftpd | download-server | DNS to change |
 | ⁉️ | rsyncd | download-server | DNS to change |
 | ✅ | tmp.kiwix.org | download-server |  |
