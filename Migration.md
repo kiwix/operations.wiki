@@ -8,16 +8,16 @@
 | ☑️ | CI ssh upload | download-server | |
 | ⁉️ | ftpd | download-server | DNS to change |
 | ⁉️ | rsyncd | download-server | DNS to change |
-| ⁉️ | tmp.kiwix.org | download-server | DNS to change |
-| ⁉️ | download.openzim.org | download-server | DNS to change |
-| ⁉️ | mirror.download.kiwix.org | download-server | DNS to change |
+| ✅ | tmp.kiwix.org | download-server |  |
+| ✅ | download.openzim.org | download-server |  |
+| ✅ | mirror.download.kiwix.org | download-server |  |
 | ☑️ | library.kiwix.org | download-server | |
 | ⁉️ | matomo-log-analytics-download | download-server |  Needs logrotate |
 | ⁉️ | matomo-log-analytics-openzim | download-server | Needs logrotate (node-level [#3](https://github.com/kiwix/k8s/issues/3) ?) |
 | ☑️ | mirrorbrain-backup | download-server | |
 | ☑️ | download.kiwix.org | download-server | `mirrorbrain-db`, `mirrorbrain-update`, `mirrorbrain-web` |
 | ☑️ | download-backup | download-server | ❓ Must sort-out backup strategy: keep single repo or not |
-| ⁉️ | zimfarm-receiver | download-server | DNS to change and UPLOAD_URI on zimfarm disp |
+| ✅ | zimfarm-receiver | download-server | |
 
 
 # Non-urgent
