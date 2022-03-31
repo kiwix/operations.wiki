@@ -11,7 +11,7 @@
 | ✅ | tmp.kiwix.org | download-server |  |
 | ✅ | download.openzim.org | download-server |  |
 | ✅ | mirror.download.kiwix.org | download-server |  |
-| ☑️ | library.kiwix.org | download-server | |
+| ✅ | library.kiwix.org | download-server | |
 | ⁉️ | matomo-log-analytics-download | download-server |  Needs logrotate |
 | ✅ | matomo-log-analytics-openzim | download-server | Needs logrotate (node-level [#3](https://github.com/kiwix/k8s/issues/3) ?) |
 | ☑️ | mirrorbrain-backup | download-server | |
