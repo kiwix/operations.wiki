@@ -32,7 +32,7 @@
 | ✅ | watcherbot | sloppy | |
 | ✅ | wiki.kiwix.org | sloppy | |
 | ✅ | wiki.openzim.org | sloppy | |
-| ☑️ | metrics.kiwix.org | sloppy | |
+| ✅ | metrics.kiwix.org | sloppy | |
 | ✅ | cms.openzim.org | sloppy | `cms-db`, `cms-app`, `cms-web`, `cms-backup` |
 | ✅ | cardshop.hotspot.kiwix.org | sloppy | `scheduler`, `scheduler-mongo`, `scheduler-mongo-backup`, `manager`, `manager-mariadb`, `manager-mariadb-backup` |
 | ✅ | farm.openzim.org | sloppy | `dispatcher`, `dispatcher-mongo`, `dispatcher-mongo-backup`, `ui` |
