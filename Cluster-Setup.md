@@ -15,6 +15,15 @@ Instructions on how-to/how-was setup the k8s Kosmos Cluster at Scaleway, using w
   - `k8s` CNAME to `scw.k8s`. That's where we point all domains.
   - allows us to setup a parallel `xyz.k8s` node or even a different CP (`api.xyz.k8s`) and test it independently then instantly switch everything by pointing `k8s` to `xyz.k8s`
 - Add `api.scw.k8s` to ControlPlane SAN
+- you'll need some environment variables:
+
+```sh
+# get those following https://developers.scaleway.com/en/quickstart/
+export SCW_ACCESS_KEY=xxx
+export SCW_SECRET_KEY=yyy
+export KIWIX_PROD_CLUSTER=c7704f7d-c6e9-49b3-9aaf-a04aa4d5a727
+export KIWIX_PROD_FOREIGN_POOL=4a574aa5-737e-4993-961a-1a8d629ee4ea
+```
 
 ```sh
 curl -X PATCH -d '{"apiserver_cert_sans": ["api.scw.k8s.kiwix.org"]}' -H "X-Auth-Token: $SCW_SECRET_KEY" https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$CLUSTER_ID
@@ -42,19 +51,19 @@ kubectl get pods --namespace cert-manager
 - Find out version to upgrade to. ⚠️ **downgrade impossible**.
 
 ```sh
-http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$CLUSTER_ID/available-versions "X-Auth-Token: $SCW_SECRET_KEY"
+http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$KIWIX_PROD_CLUSTER/available-versions "X-Auth-Token: $SCW_SECRET_KEY"
 ```
 
 - Upgrade the cluster and node-pools using UI or API
 
 ```sh
-curl -X POST -d '{"version": "1.23.4", "upgrade_pools": true}' -H "X-Auth-Token: $SCW_SECRET_KEY" https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$CLUSTER_ID/upgrade
+curl -X POST -d '{"version": "1.23.4", "upgrade_pools": true}' -H "X-Auth-Token: $SCW_SECRET_KEY" https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$KIWIX_PROD_CLUSTER/upgrade
 ```
 
 - Verify version and wait until status is `ready` (after `updating`)
 
 ```sh
-http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$CLUSTER_ID "X-Auth-Token: $SCW_SECRET_KEY"
+http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$KIWIX_PROD_CLUSTER "X-Auth-Token: $SCW_SECRET_KEY"
 ```
 
 - Upgrade nodes (scaleway-managed pools may not require this)
