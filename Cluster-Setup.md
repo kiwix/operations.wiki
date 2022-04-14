@@ -6,7 +6,7 @@ Instructions on how-to/how-was setup the k8s Kosmos Cluster at Scaleway, using w
 - Enable Ingress controller (nginx) via UI or API
 - Download kubeconfig and store as `~/.kube/scw-admin_kiwix-prod.config`
 - Add Pool (foreign)
-- Add a node (see node setup). It will be your _master_ node
+- [Add a node](Node-Setup). It will be your _first_ node (it's special but not CP).
 - set CNAME `scw.k8s` to `58cd205e-743d-4cf2-bf23-db3c7297f675.nodes.k8s.fr-par.scw.cloud.`
 - set CNAME `api.scw.k8s` to `58cd205e-743d-4cf2-bf23-db3c7297f675.api.k8s.fr-par.scw.cloud.`
 - why?
