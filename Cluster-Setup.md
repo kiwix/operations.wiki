@@ -1,0 +1,63 @@
+Instructions on how-to/how-was setup the k8s Kosmos Cluster at Scaleway, using webUI
+
+---
+
+- Create Cluster without pool (those are scaleway)
+- Enable Ingress controller (nginx) via UI or API
+- Download kubeconfig and store as `~/.kube/scw-admin_kiwix-prod.config`
+- Add Pool (foreign)
+- Add a node (see node setup). It will be your _master_ node
+- set CNAME `scw.k8s` to `58cd205e-743d-4cf2-bf23-db3c7297f675.nodes.k8s.fr-par.scw.cloud.`
+- set CNAME `api.scw.k8s` to `58cd205e-743d-4cf2-bf23-db3c7297f675.api.k8s.fr-par.scw.cloud.`
+- why?
+  - `scw.k8s` has one entry per node so requests are are redirected to any of the nodes
+  - `api.scw.k8s` is control plane. should not change but is referenced in config files, so easier maintenance with clear name.
+  - `k8s` CNAME to `scw.k8s`. That's where we point all domains.
+  - allows us to setup a parallel `xyz.k8s` node or even a different CP (`api.xyz.k8s`) and test it independently then instantly switch everything by pointing `k8s` to `xyz.k8s`
+- Add `api.scw.k8s` to ControlPlane SAN
+
+```sh
+curl -X PATCH -d '{"apiserver_cert_sans": ["api.scw.k8s.kiwix.org"]}' -H "X-Auth-Token: $SCW_SECRET_KEY" https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$CLUSTER_ID
+```
+
+Our Control Plane is now at https://api.scw.k8s.kiwix.org:6443
+
+- Install cert-manager
+
+```sh
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.7.2/cert-manager.yaml
+# verify its working
+kubectl get pods --namespace cert-manager
+```
+- Follow rest of [HTTP Steup](HTTPS-Setup) steps (ClusterIssuer)
+
+- Create superuser
+
+```sh
+./create-superuser reg
+```
+
+## Upgrading Kuernetes
+
+- Find out version to upgrade to. ⚠️ **downgrade impossible**.
+
+```sh
+http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$CLUSTER_ID/available-versions "X-Auth-Token: $SCW_SECRET_KEY"
+```
+
+- Upgrade the cluster and node-pools using UI or API
+
+```sh
+curl -X POST -d '{"version": "1.23.4", "upgrade_pools": true}' -H "X-Auth-Token: $SCW_SECRET_KEY" https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$CLUSTER_ID/upgrade
+```
+
+- Verify version and wait until status is `ready` (after `updating`)
+
+```sh
+http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$CLUSTER_ID "X-Auth-Token: $SCW_SECRET_KEY"
+```
+
+- Upgrade nodes (scaleway-managed pools may not require this)
+ - disable schedule on node: `kubectl cordon $NODE_NAME`
+ - [inside node – ssh] `./upgrade-node.sh $NEW_VERSION`
+ - re-enable schedule: `kubectl uncordon $NODE_NAME`
