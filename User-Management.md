@@ -128,6 +128,56 @@ for binding in $(kubectl get clusterrolebindings -o name |grep user-$USERNAME-);
 for binding in $(kubectl get rolebindings -o name |grep user-$USERNAME-); do kubectl delete $binding; done
 ```
 
+## Github Action CI bot User
+
+For services using Continuous Deployment, the recommended process is to trigger a new _deployment_ rollout once the new image has been pushed to the registry.
+
+This assumes that the service is referencing a tagged image (usually `:latest` in those cases) with an `imagePullPolicy: Always`.
+
+Following step can be added **after** the `docker-publish-action` one:
+
+```yaml
+- name: Restart live service
+  uses: actions-hub/kubectl@master
+  env:
+    KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
+  with:
+    args: rollout restart deployments <deployment-name> -n <namespace>
+```
+
+This requires a `KUBE_CONFIG` secret obviouly.
+
+For isolation/security, we add those secrets per-repository (ie. not organization wide) and bind those to a namespace.
+
+**Credentials creation:**
+
+```sh
+NAMESPACE=cms
+# create user
+./cluster-mgmt/create-user.sh $NAMESPACE-gh-bot $NAMESPACE gh-bots
+# create a clusterrolebinding recipe: save it to repository in the namespace's folder
+cat <<EOF > $NAMESPACE/$NAMESPACE-github-actions-hook.clusterrolebinding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: $NAMESPACE-github-actions-hook
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: github-actions-hook
+subjects:
+- kind: User
+  name: $NAMESPACE-gh-bot
+  namespace: $NAMESPACE
+EOF
+# apply the clusterrolebinding
+kubectl apply -f $NAMESPACE/$NAMESPACE-github-actions-hook.clusterrolebinding.yaml
+# test that it's working OK
+kubectl --kubeconfig ./cluster-mgmt/users/$NAMESPACE-gh-bot_kiwix-prod.config get pods -o wide
+# copy the credential and add it to the repo's secret as KUBE_CONFIG
+cat ./cluster-mgmt/users/$NAMESPACE-gh-bot_kiwix-prod.config |base64 |pbcopy
+```
+
 ## References
 
 - https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/
