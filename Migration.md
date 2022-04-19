@@ -28,7 +28,7 @@
 | ✅ | moz-extension.kiwix.org | sloppy | |
 | ✅ | zimfarm-watcher | download-server | |
 | ☑️ | monitoring.openzim.org | download-server | |
-| ☑️ | dev.library.kiwix.org | download-server  | |
+| ✅ | dev.library.kiwix.org | download-server  | |
 | ✅ | watcherbot | sloppy | |
 | ✅ | wiki.kiwix.org | sloppy | |
 | ✅ | wiki.openzim.org | sloppy | |
