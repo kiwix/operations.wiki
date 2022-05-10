@@ -1,6 +1,7 @@
 - Setup a Debian 11 host on a single partition
 - comment-out swap entries in /etc/fstab
 - `mount -a`
+- `timedatectl set-timezone UTC`
 - `apt update && apt upgrade -y`
 - `apt install -y vim screen rsync htop ncdu fail2ban tree`
 - Edit /etc/motd with [hostname ASCII](https://textkool.com/en/ascii-art-generator?hl=controlled%20smushing&vl=full&font=Doom&text=bastion)
