@@ -39,6 +39,8 @@ echo "sshd: ALL" | tee -a /etc/hosts.deny
 
 ```sh
 lsblk -f
+fdisk /dev/xxx # create a single primary Linux partition
+mkfs.ext4 -L data /dev/sdb1
 mkdir -p /data
 echo "UUID=xxxxxxxxx /data ext4 defaults 0 0" | tee -a /etc/fstab
 mount -a
