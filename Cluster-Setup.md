@@ -46,7 +46,7 @@ kubectl get pods --namespace cert-manager
 ./create-superuser reg
 ```
 
-## Upgrading Kuernetes
+## Upgrading Kubernetes
 
 - Find out version to upgrade to. ⚠️ **downgrade impossible**.
 
