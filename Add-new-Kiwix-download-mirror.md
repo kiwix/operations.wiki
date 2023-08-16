@@ -1,0 +1,102 @@
+Kiwix has many mirrors available to ease retrieval of ZIMs, nightly builds and other tools.
+
+Current list of mirrors is available on https://download.kiwix.org/mirrors.html
+
+MirrorBrain is used to manage these mirrors.
+
+This document describes how to add a new mirror to the list of existing ones. It does not describes how to create a mirror, only how to add it to this list.
+
+## Prerequisites
+
+Following info is needed from the mirror owner in order to add a new mirror:
+- operator name + URL (who has to be credited for making this mirror available)
+- URLs:
+  - rsync: mandatory to allow MirrorBrain to check mirror status (but could be opened only to our IP)
+  - http and/or ftp: must be public (sic)
+- location (country code + continent code, could be inferred from server IP) of the mirror
+- admin email address + name (to contact in case of issue)
+
+## Tests
+
+Before configuring anything, confirm that:
+- you can communicate with the admin email (except if you already had correspondence of course)
+- operator URL is working
+- rsync URL is OK : `rsync -avn rsync://xxxx`
+- HTTP/FTP URLs are working
+
+## Score / Priority
+
+Internally at Kiwix, we have to decide on the score (reversed priority, mirror with lower score have less priority) we give to the mirror. The following rule of thumb is used:
+- 100: servers with limited bandwidth (based on our tests, we prefer to give very low priority to these mirrors to avoid users raising issues for some we have no control over) 
+- 500: Kiwix server (since it is used by other mirrors to retrieved data, we prefer that end-users do not rely on this one)
+- 3000: good mirrors
+- 5000: very good mirrors
+
+## Mirrorbrain database update
+
+Open a shell on the `apache` container of the `mirrorbrain-web-deployment` pod located in the `zim` namespace.
+
+Install `vim`: `apt update && apt install -y vim`
+
+Some useful commands:
+- `mb list` => show the list of configured mirror identifiers 
+- `mb show <identifier>` => show one mirror configuration
+- `mb edit <identifier>` => edit one mirror configuration
+
+You first need to decide the mirror identifier ; usually, we use the mirror hostname as identifier.
+
+Then, you should create the new mirror with `mb new` (but read till the end):
+```
+mb new <identifier> -c <country_code> -r <continent_code> -H <http_url> -R <rsync_url> -e <admin_email> -a <admin_name> --operator-url=<operator_url> --operator-name=<operator_name>
+```
+
+E.g.
+```
+mb new mirror-sites-fr.mblibrary.info -c FR -r EU -H https://mirror-sites-fr.mblibrary.info/mirror-sites/download.kiwix.org/ -R rsync://mirror-sites-fr.mblibrary.info/download.kiwix.org/ -e mb@mbgroup.global -a "Dr. Mamdouh Barakat" --operator-url="https://www.mbgroup.global/" --operator-name="MB Group"
+```
+
+Unfortunately, this command is broken at the stage where it tries to retrieve country code + continent code + coordinates based on IP. You could launch the command above to detect the Python file which has to be manually updated to set dummy infos instead of retrieving them from the GeoIP databases (`/usr/local/lib/python2.7/dist-packages/mb/geoip.py` normally).
+
+Update this file manually to return dummy values ("fr", "eu", and "(0.000,0.000)" below):
+- `lookup_country_code` should `return "fr"`
+- `lookup_region_code` should `return "eu"`
+- `lookup_coordinates` should `return (0.000,0.000)`
+
+Launch the command `mb new ...` as expected (no need to pass `-c` and `-r` args but they are mandatory ...).
+
+Edit the configuration with `mb edit <identifier>` to:
+- set `country` proper value (must be lower-case)
+- set `region` proper value (continent, must be lower-case)
+- set `enabled` to `True`
+- set `statusBaseurl` to `True`
+
+Theoretically, you then have to run `mb test` but this command fails with HTTP**S** mirror.
+
+## Update DB script
+
+We have a cronjob `mb-update-db` to update MirrorBrain DB with latest mirror status.
+
+This cronjob uses the following script: https://github.com/kiwix/container-images/blob/main/mirrorbrain/bin/update_mirrorbrain_db.sh
+
+This script must be updated to scan new mirrors (either for ALLDIRS if all directories are mirrored, or ZIMDIRS/WMDIRS/... if only a portion of the data is mirrored).
+
+Beware that adding new mirrors will increase the cronjob duration which might need to be adapted (to be discussed, do not worry too much, the cronjob configuration avoids two jobs parallel execution, since `scanMirror` operations cannot be run in parallel).
+
+Push your modifications to the `main` branch and wait for CI completion (to rebuild MB image)
+
+## Relaunch
+
+Relaunch the `mirrorbrain-web-deployment` pod to ensure it is using the latest image (and your local modifications have been discarded)
+
+## Monitor
+
+Wait for a full run of the `mb-update-db` cronjob after image update ; check logs for the scan of new mirror.
+
+Once scan is complete, check the list of mirror for ~ 3 files files in various folders (e.g. zims, nightly builds, ...). For every file:
+- select a URL on `https://mirror.download.kiwix.org/` (e.g. https://mirror.download.kiwix.org/zim/wikipedia/wikipedia_en_all_mini_2023-07.zim)
+- append `.mirrorlist` to URL and open this new URL and remove `mirror.` suffix to use MB (e.g https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_mini_2023-07.zim.mirrorlist). This URL displays info about this single file including the list of mirrors where it is available
+- check that your new mirror is present in the list (at the bottom of the page)
+
+Check that `https://mirror.download.kiwix.org/mirrors.html` includes your mirror (beware that it will take time to be mirrored to other mirrors)
+
+
