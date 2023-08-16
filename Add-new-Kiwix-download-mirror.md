@@ -1,4 +1,4 @@
-Kiwix has many mirrors available to ease retrieval of ZIMs, nightly builds and other artifacts.
+Kiwix has many mirrors available to ease retrieval of ZIMs, nightly builds and other artifacts (see https://download.kiwix.org/README for details).
 
 Current list of mirrors is available at https://download.kiwix.org/mirrors.html
 
@@ -30,7 +30,7 @@ Before configuring anything, confirm that:
 
 Internally at Kiwix, we have to decide on the score (reversed priority, mirror with lower score have less priority) we give to the mirror. The following rule of thumb is used:
 - 100: servers with limited bandwidth (based on some tests on our side; we prefer to give very low priority to slow mirrors to avoid users raising issues for something we have no control over) 
-- 500: Kiwix server (since it is used by other mirrors to retrieved data, we prefer that end-users do not rely on this one)
+- 500: Kiwix master mirror (since it is used by other mirrors to retrieved data, we prefer that end-users do not rely on this one)
 - 3000: good mirrors
 - 5000: very good mirrors
 
