@@ -84,7 +84,7 @@ Beware that adding new mirrors will increase the cronjob duration which might ne
 
 Push your modifications to the `main` branch and wait for CI completion (to rebuild MB image)
 
-## Relaunch
+## Relaunch
 
 Relaunch the `mirrorbrain-web-deployment` pod to ensure it is using the latest image (and your local modifications have been discarded)
 
