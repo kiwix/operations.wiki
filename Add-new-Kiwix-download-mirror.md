@@ -90,7 +90,9 @@ Push your modifications to the `main` branch and wait for CI completion (to rebu
 
 ## Relaunch
 
-Relaunch the `mirrorbrain-web-deployment` pod to ensure it is using the latest image (and your local modifications have been discarded).
+Relaunch the `mirrorbrain-web-deployment` pod to use the new `latest` image (this will in addition discard any local modifications you've made, which is pretty good).
+
+This is **mandatory** because the cronjobs are not pulling the image (`imagePullPolicy` is `IfNotPresent`), only `mirrorbrain-web-deployment` is always pulling the new image (`imagePullPolicy` is `Always`). This is done on purpose to ensure that all pods are using the same image since they are all running on the same node.
 
 ## Monitor
 
