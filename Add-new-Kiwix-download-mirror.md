@@ -105,9 +105,9 @@ Once scan is complete, check the list of mirror for ~ 3 files files in various f
 
 Check that `https://mirror.download.kiwix.org/mirrors.html` includes your mirror (beware that it will take time for this file to be mirrored to other mirrors)
 
-## Open a private access to our master mirror
+## Open a private access to our rsync master server
 
-By default, people are using `download.kiwix.org` as mirroring source, but this mirror allows only 3 concurrent connections since we do not want to be overwhelmed.
+By default, people are using rsync on `download.kiwix.org` as mirroring source, but this mirror allows only 3 concurrent connections since we do not want to be overwhelmed.
 
 For official mirrors, we open access to a private mirror `master.download.kiwix.org` as mirroring source, whitelisted based on the target mirror IP, with a reserved seat for every official mirror.
 
