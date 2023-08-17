@@ -128,6 +128,24 @@ Deploy this change manually, first shutting down rsyncd and then starting it aga
 Do not forget to push your changes to Github.
 
 You then have to inform the mirror owner that he has been granted access to `master.download.kiwix.org`:
-```
-template de mail
-```
+
+### Template de mail
+Dear XXX,
+
+I am pleased to inform you that your mirror is now part of the Kiwix downloads load-balancer. You should already be getting some traffic.
+
+As mentioned before, official mirrors gets a reserved slot on the rsync server (anonymous is limited and frequently clogged). You are thus invited to change your rsync conf to point to the `master.download.kiwix.org` module instead of `download.kiwix.org`. This module will only work from your IP (xx.xxx.xxx.xxx).
+
+From:
+
+rsync -vzrlptD --delete master.download.kiwix.org::download.kiwix.org/zim/ ./zim/
+
+To:
+
+rsync -vzrlptD --delete master.download.kiwix.org::**master**.download.kiwix.org/zim/ ./zim/
+
+Please let us know once everything is fine on your end and please do not hesitate to contact us should you notice any unexpected behavior.
+
+All the best,
+
+
