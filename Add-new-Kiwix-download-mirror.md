@@ -105,4 +105,29 @@ Once scan is complete, check the list of mirror for ~ 3 files files in various f
 
 Check that `https://mirror.download.kiwix.org/mirrors.html` includes your mirror (beware that it will take time for this file to be mirrored to other mirrors)
 
+## Open a private access to our master mirror
 
+By default, people are using `download.kiwix.org` as mirroring source, but this mirror allows only 3 concurrent connections since we do not want to be overwhelmed.
+
+For official mirrors, we open access to a private mirror `master.download.kiwix.org` as mirroring source, whitelisted based on the target mirror IP, with a reserved seat for every official mirror.
+
+To open access to the new official mirror, edit the file https://github.com/kiwix/k8s/blob/main/zim/rsyncd/rsyncd.yaml:
+- Locate the `master.download.kiwix.org` section (https://github.com/kiwix/k8s/blob/fb48b67a4eb4498566471a711d2898e8eb84a042/zim/rsyncd/rsyncd.yaml#L34)
+- Increase by 1 the number of `max connection` (https://github.com/kiwix/k8s/blob/fb48b67a4eb4498566471a711d2898e8eb84a042/zim/rsyncd/rsyncd.yaml#L37)
+- Add the hostname + IPv4 + IPv6 (if available) to the `hosts allow` list (https://github.com/kiwix/k8s/blob/fb48b67a4eb4498566471a711d2898e8eb84a042/zim/rsyncd/rsyncd.yaml#L40)
+- Add documentation comment about the contact info for this mirror (https://github.com/kiwix/k8s/blob/fb48b67a4eb4498566471a711d2898e8eb84a042/zim/rsyncd/rsyncd.yaml#L51) ; the 'X' tick has to be put only once we have got confirmation from the mirror owner that he has switched to `master.download.kiwix.org`
+
+See https://github.com/kiwix/k8s/commit/fb48b67a4eb4498566471a711d2898e8eb84a042 for a sample change.
+
+Deploy this change manually, first shutting down rsyncd and then starting it again:
+- set the number of `replicas` to 0 for the deployment (https://github.com/kiwix/k8s/blob/fb48b67a4eb4498566471a711d2898e8eb84a042/zim/rsyncd/rsyncd.yaml#L86) ; this is mandatory because rsyncd is using a node port so we cannot have a container terminating and another one creating at the same time)
+- apply the file : kubectl apply -f zim/rsyncd/rsyncd.yaml (this will also update the configmap with the configuration changes made above)
+- set the number of `replicas` to 1 for the deployment
+- apply the file : kubectl apply -f zim/rsyncd/rsyncd.yaml
+
+Do not forget to push your changes to Github.
+
+You then have to inform the mirror owner that he has been granted access to `master.download.kiwix.org`:
+```
+template de mail
+```
