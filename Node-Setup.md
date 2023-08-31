@@ -47,14 +47,26 @@ mount -a
 ls -l /data
 ```
 
-- downloaded and fixed multicloud-init.sh for tags (not [scaleway version](https://scwcontainermulticloud.s3.fr-par.scw.cloud/multicloud-init.sh))
+- execute Scaleway installation tool
+
+(below is a copy of Scaleway procedure, program is also backed-up at https://dev.kiwix.org/node-agent_linux_amd64_2023_08_31)
+
+1. Retrieve the node-agent program (suffix can be either amd64 or arm64 depending on the node architecture).
 
 ```sh
-curl -LO https://raw.githubusercontent.com/kiwix/k8s/main/cluster-mgmt/multicloud-init-kiwix.sh
-chmod +x multicloud-init-kiwix.sh
+wget https://scwcontainermulticloud.s3.fr-par.scw.cloud/node-agent_linux_amd64 && chmod +x node-agent_linux_amd64
 ```
 
-- setup kubelet `./multicloud-init-kiwix.sh -p $KIWIX_PROD_FOREIGN_POOL -r fr-par -t $SCW_SECRET_KEY -a k8s.kiwix.org/role=MYROLE` (role is `services`, `storage`, etc).
+2. Export the required environment variables. Replace the values where needed.
+```sh
+export POOL_ID=4a574aa5-737e-4993-961a-1a8d629ee4ea POOL_REGION=fr-par SCW_SECRET_KEY=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
+3. Execute the program to attach the node to the Multi-cloud pool.
+```sh
+sudo -E ./node-agent_linux_amd64 -loglevel 0 -no-controller
+```
+
 - Await addition of node on Scaleway (status=`ready` != status=`creating`)
 
 ```sh
@@ -67,8 +79,15 @@ http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$KIWIX_PROD_CLUSTER
 kubectl get nodes -o wide
 ```
 
-- set role label on node
+- set role labels on node
 
 ```sh
 kubectl label node NODENAME node-role.kubernetes.io/MYROLE=true
+kubectl label node NODENAME k8s.kiwix.org/role=MYROLE
+```
+
+- enable kubelet service
+
+```
+systemctl enable kubelet.service
 ```
