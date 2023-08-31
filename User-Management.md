@@ -150,8 +150,9 @@ This requires a `KUBE_CONFIG` secret obviouly.
 For isolation/security, we add those secrets per-repository (ie. not organization wide) and bind those to a namespace.
 
 **Credentials creation:**
-
+Run on MacOS (with jq + pbcopy + kubectl):
 ```sh
+set -e
 NAMESPACE=cms
 # create user
 ./cluster-mgmt/create-user.sh $NAMESPACE-gh-bot $NAMESPACE gh-bots
@@ -173,9 +174,9 @@ EOF
 # apply the clusterrolebinding
 kubectl apply -f $NAMESPACE/$NAMESPACE-github-actions-hook.clusterrolebinding.yaml
 # test that it's working OK
-kubectl --kubeconfig ./cluster-mgmt/users/$NAMESPACE-gh-bot_kiwix-prod.config get pods -o wide
+kubectl --kubeconfig ./cluster-mgmt/users/$NAMESPACE-gh-bot-${YEAR}_kiwix-prod.config get pods -o wide
 # copy the credential and add it to the repo's secret as KUBE_CONFIG
-cat ./cluster-mgmt/users/$NAMESPACE-gh-bot_kiwix-prod.config |base64 |pbcopy
+cat ./cluster-mgmt/users/$NAMESPACE-gh-bot-${YEAR}_kiwix-prod.config |base64 |pbcopy
 ```
 
 ## References
