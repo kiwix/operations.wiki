@@ -14,7 +14,7 @@ Architecture:
   - a Grafana instance displaying dashboards
   - a Prometheus instance: scrape / store metrics + respond to queries
   - a Loki instance for logs : store logs + respond to queries
-- Our cluster is hosting in the `monitoring` namespace:
+- We host in our `grafana` namespace:
   - kube-state-metrics: service that listens to the Kubernetes API server and generates metrics about the state of the objects
   - opencost: measures infrastructure costs
   - prometheus-operator-crd: operator to configure Prometheus based on k8s resources
