@@ -1,4 +1,11 @@
-Our Grafana Cloud instance is [https://kiwixorg.grafana.net/](https://kiwixorg.grafana.net/)
+The technical monitoring of our infrastructure is based on:
+- UpTime Robot for external monitoring of our web properties
+- Grafana for monitoring of our servers
+
+# Grafana
+We use a Free Grafana Cloud instance. Our Grafana Cloud instance is [https://kiwixorg.grafana.net/](https://kiwixorg.grafana.net/). This instance is configured only for k8s logs and metrics.
+
+## k8s configuration
 
 Configuration has been done based on https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/configuration/config-k8s-agent-flow/.
 
@@ -15,4 +22,8 @@ Architecture:
   - grafana-agent: agent grabing metrics (from kube-state-metrics, node-exporter, kubelet, cadvisor, opencost) and sending them to Prometheus
   - grafana-agent-log: same binary as above, but grabing logs (Pods + Cluster events) and sending them to Loki
 
-Since for now we use k8s 1.23, kube-state-metrics version 2.4.2 is adapted (next versions of kube-state-metrics is not aligned).
+⚠️ Since for now we use k8s 1.23, kube-state-metrics version 2.4.2 is adapted (next versions of kube-state-metrics is not aligned).
+
+## other servers (workers, ...)
+
+ToDo
