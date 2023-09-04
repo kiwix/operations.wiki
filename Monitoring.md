@@ -17,7 +17,7 @@ Architecture:
 - We host in our `grafana` namespace:
   - kube-state-metrics (deployment) : service that listens to the Kubernetes API server and generates metrics about the state of the objects
   - opencost (deployment): measures infrastructure costs
-  - prometheus-operator-crd: operator to configure Prometheus based on k8s resources
+  - prometheus-operator-crd (not used yet): operator to configure Prometheus based on k8s resources
   - prometheus-node-exporter (daemonset) : running on each k8s node, grabs metrics at the node level
   - grafana-agent (statefulset): agent grabing metrics (from kube-state-metrics, node-exporter, kubelet, cadvisor, opencost) and sending them to Prometheus
   - grafana-agent-logs (daemonset): same binary as above, but grabing logs (Pods + Cluster events) and sending them to Loki
