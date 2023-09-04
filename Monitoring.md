@@ -15,12 +15,12 @@ Architecture:
   - a Prometheus instance: scrape / store metrics + respond to queries
   - a Loki instance : store logs + respond to queries
 - We host in our `grafana` namespace:
-  - kube-state-metrics: service that listens to the Kubernetes API server and generates metrics about the state of the objects
-  - opencost: measures infrastructure costs
+  - kube-state-metrics (deployment) : service that listens to the Kubernetes API server and generates metrics about the state of the objects
+  - opencost (deployment): measures infrastructure costs
   - prometheus-operator-crd: operator to configure Prometheus based on k8s resources
-  - prometheus-node-exporter: running on each k8s node, grabs metrics at the node level
-  - grafana-agent: agent grabing metrics (from kube-state-metrics, node-exporter, kubelet, cadvisor, opencost) and sending them to Prometheus
-  - grafana-agent-log: same binary as above, but grabing logs (Pods + Cluster events) and sending them to Loki
+  - prometheus-node-exporter (daemonset) : running on each k8s node, grabs metrics at the node level
+  - grafana-agent (statefulset): agent grabing metrics (from kube-state-metrics, node-exporter, kubelet, cadvisor, opencost) and sending them to Prometheus
+  - grafana-agent-logs (daemonset): same binary as above, but grabing logs (Pods + Cluster events) and sending them to Loki
 
 ⚠️ Since for now we use k8s 1.23, kube-state-metrics version 2.4.2 is adapted (next versions of kube-state-metrics is not aligned).
 
