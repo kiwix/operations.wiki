@@ -22,6 +22,8 @@ Architecture:
   - grafana-agent (statefulset): agent grabing metrics (from kube-state-metrics, node-exporter, kubelet, cadvisor, opencost) and sending them to Prometheus
   - grafana-agent-logs (daemonset): same binary as above, but grabing logs (Pods + Cluster events) and sending them to Loki
 
+Grafana agent is installed in **Flow Mode** configuration.
+
 ⚠️ Since for now we use k8s 1.23, kube-state-metrics version 2.4.2 is adapted (next versions of kube-state-metrics is not aligned).
 
 ## other servers (workers, ...)
