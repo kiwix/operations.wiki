@@ -1,3 +1,8 @@
+
+⚠️ This procedure is applicable to our two Wikis : wiki.openzim.org and wiki.kiwix.org ; procedure below is adapted to openzim, so small changes in names have to be done for kiwix.
+
+***
+
 ## Download a backup
 
 Backups are in borgbase. To download them you need the read-only credentials:
