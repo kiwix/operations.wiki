@@ -73,3 +73,96 @@ docker run -v $PWD/data/restore:/data -it --name my-tester --rm -p 3306:3306 -e 
 Check the DB structure and data using mysql client from inside the image.
 
 ## Production Restore Procedure
+
+**If the wiki is already running**
+- shutdown the wiki deployment by scaling it down to `0`
+- Cleanup the persistent volume (delete content directly from the node)
+- Download the dump file to the volume with `borg-accessor` job (see [Downloading dump into volume](#downloading-dump-into-volume) below)
+- Restore the dump file with `restore-wiki` job (see [Restore dump](#restore-dump) below)
+- Start the wiki by scaling it to `1`
+
+### Downloading dump into volume
+
+In order to get the dump file into the volume, one needs to launch borg-backup into the cluster. This would be done with a temporary k8s Job.
+
+```yaml
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: borg-accessor
+  namespace: wiki
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: borg-app
+    spec:
+      containers:
+      - name: borg-backup
+        image: ghcr.io/kiwix/borg-backup
+        command: ["restore", "--name", "openzim-wiki", "--extract", "openzim-wiki__backup__2023-10-09T00:01:21"]
+        imagePullPolicy: Always
+        env:
+        - name: BW_CLIENTID
+          value: "xxxx"
+        - name: BW_CLIENTSECRET
+          value: "xxxx"
+        - name: BW_PASSWORD
+          value: "xxxx"
+        volumeMounts:
+        - name: data-volume
+          mountPath: "/restore"
+          readOnly: false
+      volumes:
+      - name: data-volume
+        persistentVolumeClaim:
+          claimName: openzim-wiki-pvc
+      restartPolicy: Never
+      nodeSelector:
+        k8s.kiwix.org/role: "services"
+```
+
+### Restore dump
+
+In order to get the data from the dump into the MySQL database + place the files at the appropriate location, one needs to launch Mediawiki startup script. This would be done with a temporary k8s Job.
+
+```yaml
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: wiki-restore
+  namespace: wiki
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: wiki-restore
+    spec:
+      containers:
+      - name: wiki-restore
+        image: ghcr.io/offspot/mediawiki:1.36.1
+        command: ["/bin/bash","-c", "mv /var/www/data/root/.borgmatic/mysql_databases/openzim-wiki-service/my_wiki /var/www/data/import.sql && start.sh true && rm /var/www/data/import.sql && rm -rf /var/www/data/config && rm -rf /var/www/data/download && rm -rf /var/www/data/images && rm -rf /var/www/data/site_root && mv /var/www/data/storage/* /var/www/data/ && rmdir /var/www/data/storage && rm -rf /var/www/data/root"]
+        imagePullPolicy: Always
+        env:
+        - name: DATABASE_TYPE
+          value: "mysql"
+        - name: MYSQL_INIT
+          value: "1"
+        - name: MYSQL_REMOTE_ACCESS
+          value: "1"
+        volumeMounts:
+        - name: data-volume
+          mountPath: "/var/www/data"
+          readOnly: false
+      volumes:
+      - name: data-volume
+        persistentVolumeClaim:
+          claimName: openzim-wiki-pvc
+      restartPolicy: Never
+      nodeSelector:
+        k8s.kiwix.org/role: "services"
+```
