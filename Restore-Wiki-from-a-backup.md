@@ -77,6 +77,8 @@ docker run -v $PWD/data/restore:/data -it --name my-tester --rm -p 3306:3306 -e 
 
 Check the DB structure and data using mysql client from inside the image.
 
+** NOTA: ** for convenience, we use the mediawiki image to ensure that we use an appropriate MySQL version. Do not forget to use the same Docker image tag than the one used in production.
+
 ## Production Restore Procedure
 
 **If the wiki is already running**
