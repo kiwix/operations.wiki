@@ -3,9 +3,9 @@
 
 ***
 
-## Download a backup
+## Set-up credentials
 
-Backups are in borgbase. To download them you need the read-only credentials:
+Backups are in borgbase. To download them, you need the read-only credentials:
 
 ```sh
 # those are all static values you need to enter
@@ -21,7 +21,7 @@ export BW_PASSWORD=xxxxxxxxxxxx
 docker run -v $PWD/data/restore:/restore:rw -e BW_CLIENTID=$BW_CLIENTID -e BW_CLIENTSECRET=$BW_CLIENTSECRET -e BW_PASSWORD=$BW_PASSWORD ghcr.io/kiwix/borg-backup restore --name openzim-wiki --list
 ```
 
-`openzim-wiki` is the name of the Borgbase repository in which we archive the Zimfarm DB backups.
+`openzim-wiki` is the name of the Borgbase repository in which we archive the Wiki backups.
 
 Output would look like
 
