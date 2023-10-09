@@ -37,3 +37,39 @@ openzim-wiki__backup__2023-10-09T10:06:43 Mon, 2023-10-09 10:06:44 [6f40078ffc41
 Choose one based on its date. Check the default backup periodicity in [borg-backup tool](https://github.com/kiwix/borg-backup/) and potential customization in [k8s backup cronjob](https://github.com/kiwix/k8s/blob/main/wiki/openzim/backup.cronjob.yaml).
 
 **Note**: the archive name is the first column (stops at first space). ex: `openzim-wiki__backup__2023-10-09T10:06:43`.
+
+
+## Extract a Backup file
+
+With your selected archive name, download+extract it to your filesystem:
+
+```sh
+docker run -v $PWD/data/restore:/restore:rw -e BW_CLIENTID=$BW_CLIENTID -e BW_CLIENTSECRET=$BW_CLIENTSECRET -e BW_PASSWORD=$BW_PASSWORD ghcr.io/kiwix/borg-backup restore --name openzim-wiki --extract "openzim-wiki__backup__2023-10-09T10:06:43"
+```
+
+Wiki backup will be extracted to `/data/restore` in this example. It contains:
+- a dump of the Mysql database
+- a backup of "raw" Mediawiki files
+
+If needed (e.g. on a Linux box), ensure that you own all restored files:
+```sh
+chown -R youruser:yourgroup $PWD/data
+```
+
+The MySQL dump has no extension ; move it to a more practical location.
+
+```sh
+mv $PWD/data/restore/root/.borgmatic/mysql_databases/openzim-wiki-service/my_wiki $PWD/data/restore/my_wiki.sql
+```
+
+### Test the dump file
+
+```sh
+# start the image with MySQL server inside.
+# note that this will directly import the database dump.
+docker run -v $PWD/data/restore:/data -it --name my-tester --rm -p 3306:3306 -e DATABASE_TYPE=mysql -e MYSQL_INIT=1  -e MYSQL_IMPORT_FILE=/data/my_wiki.sql ghcr.io/offspot/mediawiki:1.36.1 /bin/bash
+```
+
+Check the DB structure and data using mysql client from inside the image.
+
+## Production Restore Procedure
