@@ -54,12 +54,6 @@ kubectl get pods --namespace cert-manager
 http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$KIWIX_PROD_CLUSTER/available-versions "X-Auth-Token: $SCW_SECRET_KEY"
 ```
 
-- Upgrade kube-state-metrics image
-
-(Todo: finish this section description, this is more a placeholder until we have finished Grafana monitoring deployment)
-
-kube-state-metrics version has to be aligned with k8s version ; there as some upward and downward compatibility, and it is expected that a recent kube-state-metrics will more nicely cooperate with an old k8s cluster than the other way around.
-
 - Upgrade the cluster and node-pools using UI or API
 
 ```sh
@@ -76,3 +70,12 @@ http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$KIWIX_PROD_CLUSTER
  - disable schedule on node: `kubectl cordon $NODE_NAME`
  - [inside node – ssh] `./upgrade-node.sh $NEW_VERSION`
  - re-enable schedule: `kubectl uncordon $NODE_NAME`
+
+
+- Upgrade kube-state-metrics image
+
+kube-state-metrics version has to be aligned with k8s version ; there as some upward and downward compatibility, and it is expected that a recent kube-state-metrics will more nicely cooperate with an old k8s cluster than the other way around.
+
+Find the appropriate version for current k8s API version: https://github.com/kubernetes/kube-state-metrics#compatibility-matrix
+
+Update the version in https://github.com/kiwix/k8s/blob/main/grafana/grafana.values.yaml and upgrade the release with helm upgrade (see detailed instructions in https://github.com/kiwix/k8s/blob/main/grafana/README.md#installation--upgrade)
