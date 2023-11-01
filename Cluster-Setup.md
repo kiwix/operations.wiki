@@ -79,3 +79,15 @@ kube-state-metrics version has to be aligned with k8s version ; there as some up
 Find the appropriate version for current k8s API version: https://github.com/kubernetes/kube-state-metrics#compatibility-matrix
 
 Update the version in https://github.com/kiwix/k8s/blob/main/grafana/grafana.values.yaml and upgrade the release with helm upgrade (see detailed instructions in https://github.com/kiwix/k8s/blob/main/grafana/README.md#installation--upgrade)
+
+- Upgrade nginx ingress controller
+
+Check if a new release if available in https://github.com/kubernetes/ingress-nginx/#supported-versions-table
+
+Check changelog at https://github.com/kubernetes/ingress-nginx/tree/main/changelog
+
+Retrieve `deploy.yaml` for Scaleway matching your new version, e.g. https://github.com/kubernetes/ingress-nginx/blob/controller-v1.9.4/deploy/static/provider/scw/deploy.yaml
+
+Backport changes to https://github.com/kiwix/k8s/blob/main/nginx-ingress/deploy.yaml
+
+Deploy with `kubectl apply -f nginx-ingress/deploy.yaml`
