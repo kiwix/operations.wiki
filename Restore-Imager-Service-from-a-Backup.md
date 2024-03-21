@@ -427,7 +427,7 @@ Once everything's OK, resume the three cronjobs in `cardshop`
 
 # Start a worker
 
-- ??
+- [see specific doc about workers](https://github.com/kiwix/k8s/wiki/Restore-Imager-worker)
 
 
 
