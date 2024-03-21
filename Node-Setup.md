@@ -21,7 +21,7 @@ alias cp='cp -i'
 alias mv='mv -i'
 EOF
 ```
-- Add node's IP to bastion's /etc/hosts (otherwise ProxyJump will fail #1)
+- Add node's IP and DNS name to bastion's /etc/hosts (otherwise ProxyJump might fail when using DNS name to reach target)
 - Setup IP blocklist (from our bastion and WMF's)
 
 ```sh
