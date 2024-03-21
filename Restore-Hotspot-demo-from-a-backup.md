@@ -1,3 +1,4 @@
+🚧 This documentation is a WIP 🚧
 
 ## Restoring from a blank machine / VM
 
