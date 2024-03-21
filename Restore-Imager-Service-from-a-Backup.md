@@ -420,6 +420,11 @@ spec:
 - disable `MAINTENANCE_MODE`
 - restart `ui-deployment`
 
+Once everything's OK, resume the three cronjobs in `cardshop`
+- `api-db-backup`
+- `ui-db-backup`
+- `ui-media-backup`
+
 # Start a worker
 
 - ??
