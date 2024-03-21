@@ -1,0 +1,1 @@
+Documentation is at https://github.com/openzim/zimfarm/wiki/Restore-from-a-backup
