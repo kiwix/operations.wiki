@@ -1,4 +1,6 @@
-- Setup a Debian 11 host on a single partition
+## Machine / VM setup
+
+- Setup a Debian host on a single partition
 - comment-out swap entries in /etc/fstab
 - `mount -a`
 - `timedatectl set-timezone UTC`
@@ -46,6 +48,8 @@ echo "UUID=xxxxxxxxx /data ext4 defaults 0 0" | tee -a /etc/fstab
 mount -a
 ls -l /data
 ```
+
+## Configure k8s 
 
 - execute Scaleway installation tool
 
