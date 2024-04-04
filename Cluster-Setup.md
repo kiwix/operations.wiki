@@ -91,3 +91,10 @@ Retrieve `deploy.yaml` for Scaleway matching your new version, e.g. https://gith
 Backport changes to https://github.com/kiwix/k8s/blob/main/nginx-ingress/deploy.yaml
 
 Deploy with `kubectl apply -f nginx-ingress/deploy.yaml`
+
+- Upgrade cert manager
+We are using static manifests. See doc at https://cert-manager.io/docs/installation/upgrade/
+Check changelog at https://cert-manager.io/docs/releases/
+```
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/<version>/cert-manager.yaml
+```
