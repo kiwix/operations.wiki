@@ -48,6 +48,8 @@ kubectl get pods --namespace cert-manager
 
 ## Upgrading Kubernetes
 
+### Upgrade control plane
+
 - Find out version to upgrade to. ⚠️ **downgrade impossible**.
 
 ```sh
@@ -66,13 +68,14 @@ curl -X POST -d '{"version": "1.23.4", "upgrade_pools": true}' -H "X-Auth-Token:
 http https://api.scaleway.com/k8s/v1/regions/fr-par/clusters/$KIWIX_PROD_CLUSTER "X-Auth-Token: $SCW_SECRET_KEY"
 ```
 
-- Upgrade nodes (scaleway-managed pools may not require this)
+### Upgrade unmanaged nodes 
+(scaleway-managed pools may not require this)
  - disable schedule on node: `kubectl cordon $NODE_NAME`
  - [inside node – ssh] `./upgrade-node.sh $NEW_VERSION`
  - re-enable schedule: `kubectl uncordon $NODE_NAME`
 
 
-- Upgrade kube-state-metrics image
+### Upgrade kube-state-metrics image
 
 kube-state-metrics version has to be aligned with k8s version ; there as some upward and downward compatibility, and it is expected that a recent kube-state-metrics will more nicely cooperate with an old k8s cluster than the other way around.
 
@@ -80,7 +83,7 @@ Find the appropriate version for current k8s API version: https://github.com/kub
 
 Update the version in https://github.com/kiwix/k8s/blob/main/grafana/grafana.values.yaml and upgrade the release with helm upgrade (see detailed instructions in https://github.com/kiwix/k8s/blob/main/grafana/README.md#installation--upgrade)
 
-- Upgrade nginx ingress controller
+### Upgrade nginx ingress controller
 
 Check if a new release if available in https://github.com/kubernetes/ingress-nginx/#supported-versions-table
 
@@ -92,7 +95,8 @@ Backport changes to https://github.com/kiwix/k8s/blob/main/nginx-ingress/deploy.
 
 Deploy with `kubectl apply -f nginx-ingress/deploy.yaml`
 
-- Upgrade cert manager
+### Upgrade cert manager
+
 We are using static manifests. See doc at https://cert-manager.io/docs/installation/upgrade/
 Check changelog at https://cert-manager.io/docs/releases/
 ```
