@@ -152,7 +152,7 @@ For isolation/security, we add those secrets per-repository (ie. not organizatio
 **Credentials creation:**
 Run on MacOS (with jq + pbcopy + kubectl):
 ```sh
-set -e
+YEAR=$(date +"%Y")
 NAMESPACE=cms
 # create user
 ./cluster-mgmt/create-user.sh $NAMESPACE-gh-bot $NAMESPACE gh-bots
