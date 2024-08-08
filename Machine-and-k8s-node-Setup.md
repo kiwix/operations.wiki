@@ -97,3 +97,79 @@ kubectl label node NODENAME k8s.kiwix.org/role=MYROLE
 ```
 systemctl enable kubelet.service
 ```
+
+## Special setup for dedicated machines on Hetzner
+
+(configuration below is the one from storage2 node, to be adapted)
+
+If not already, boot the server in Rescue mode.
+
+Install OS with `installimage` from Hetzner:
+- enable only SSD disks
+- create only /boot + first LVM partition and logical volume for /
+- everything else does not need to be handled by `installimage` and will be done manually afterwards
+
+Important items of the configuration
+```
+DRIVE1 /dev/nvme0n1
+DRIVE2 /dev/nvme1n1
+# DRIVE3 /dev/sda
+# DRIVE4 /dev/sdb
+# DRIVE5 /dev/sdc
+# DRIVE6 /dev/sdd
+
+SWRAID 1
+SWRAIDLEVEL 1
+
+HOSTNAME storage2
+
+PART /boot ext3      1G
+PART lvm   ssds_r1   250G
+
+LV ssds_r1 root /    ext4  150G
+```
+
+This will create two raid1 partitions on nvme disks, one (1G, ext3) for `/boot`, one (250G) for lvm `ssds_r1` VG. And inside `ssds_r1` VG it will create a 150G LV `root`, formatted as ext4 and mounted for `/`. Rest of nvme disks is left unused by `installimage` just like HDDs.
+
+Create /dev/nvme0n1p3 and /dev/nvme1n1p3 with fdisk:
+- fdisk /dev/nvme0n1
+- n (new partition)
+- p (primary)
+- 3 (third primary partition)
+- t (change type)
+- 3 (third primary partition)
+- fd (Linux RAID autodetected)
+- w (write changes)
+
+Create /dev/md2 and /dev/md3 RAID
+```
+mdadm --create /dev/md2 --level=0 --raid-devices=2 /dev/nvme0n1p3 /dev/nvme1n1p3
+mdadm --create /dev/md3 --level=6 --raid-devices=4 /dev/sda /dev/sdb /dev/sdc /dev/sdd
+```
+
+Configure LVM:
+```
+vgcreate ssds_r0 /dev/md2
+vgcreate hdds /dev/md3
+lvcreate -L 30T -n data hdds
+```
+
+Create /data FS:
+```
+mkfs.ext4 /dev/hdds/data
+```
+
+Modify fstab and reload
+- create mount point `mkdir /data`
+- add `/dev/hdds/data  /data  ext4  defaults 0 0` to /etc/fstab
+- `systemctl daemon-reload` / `mount -a`
+
+Final fstab content is something like this:
+```
+proc /proc proc defaults 0 0
+UUID=f2d49190-2037-4734-b094-aa7160f8bab3 /boot ext3 defaults 0 0
+/dev/ssds_r1/root  /  ext4  defaults 0 0
+/dev/hdds/data  /data  ext4  defaults 0 0
+```
+
+TODO: configure SSD cache (see e.g. https://forum.level1techs.com/t/lvm-raid-with-ssd-cache-guide/149551)
