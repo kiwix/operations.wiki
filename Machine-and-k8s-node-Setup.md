@@ -55,7 +55,7 @@ ls -l /data
 
 (below is a copy of Scaleway procedure, program is also backed-up at https://dev.kiwix.org/node-agent_linux_amd64_2023_08_31)
 
-Note that this is the new procedure (as of September 2023), only used on `system` node for now. Other nodes (`stats`, `services` and `storage`) have been provisioned with an older tool/procedure.
+Note that this is the new procedure (as of September 2023), only used on `system` and `storage2` nodes for now. Other nodes (`stats`, `services` and `storage`) have been provisioned with an older tool/procedure.
 
 1. Retrieve the node-agent program (suffix can be either amd64 or arm64 depending on the node architecture).
 
