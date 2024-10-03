@@ -53,7 +53,7 @@ ls -l /data
 
 - execute Scaleway installation tool
 
-(below is a copy of Scaleway procedure, program is also backed-up at https://dev.kiwix.org/node-agent_linux_amd64_2023_08_31)
+(below is a copy of [Scaleway procedure](https://www.scaleway.com/en/docs/containers/kubernetes/how-to/edit-kosmos-cluster/), program is also backed-up at https://dev.kiwix.org/node-agent_linux_amd64_2023_08_31)
 
 Note that this is the new procedure (as of September 2023), only used on `system` and `storage2` nodes for now. Other nodes (`stats`, `services` and `storage`) have been provisioned with an older tool/procedure.
 
