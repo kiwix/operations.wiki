@@ -1,0 +1,14 @@
+Restoring a Zimfarm worker from a new bare VM consists in:
+- setting up the machine as described in the [generic procedure](https://github.com/kiwix/operations/wiki/Machine-and-k8s-node-Setup)
+- setting up the worker as described in the [generic procedure](https://github.com/openzim/zimfarm/blob/main/workers/README.md)
+  - few special stuff for `/etc/zimfarm.config`:
+    - `ZIMFARM_USERNAME="sisyphus"`
+    - `ZIMFARM_OFFLINERS=""`
+    - `ZIMFARM_SELFISH="y"`
+    - `WEB_API_URIS="https://api.farm.zimit.kiwix.org/v1,https://api.farm.openzim.org/v1"`
+    - specify proper settings for CPU/RAM/Disk depending on the VM characteristics and current task settings in zimit-frontend:
+    - as of Oct. 2024:
+      - `ZIMFARM_MAX_RAM="15GiB"`
+      - `ZIMFARM_DISK="200GiB"`
+      - `ZIMFARM_CPU="4"`
+- if the worker IP has changed, update `ZimitWorker` policy in Wasabi console for proper uploads to S3
