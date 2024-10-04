@@ -1,6 +1,7 @@
 Restoring a Zimfarm worker from a new bare VM consists in:
 - setting up the machine as described in the [generic procedure](https://github.com/kiwix/operations/wiki/Machine-and-k8s-node-Setup)
 - setting up the worker as described in the [generic procedure](https://github.com/openzim/zimfarm/blob/main/workers/README.md)
+  - including [installation of Docker CE](https://docs.docker.com/engine/install/)
   - few special stuff for `/etc/zimfarm.config`:
     - `ZIMFARM_USERNAME="sisyphus"`
     - `ZIMFARM_OFFLINERS=""`
