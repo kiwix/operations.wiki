@@ -26,10 +26,6 @@ You may need to request additional quota for these steps if the original machine
 5. Under “Advanced”
    1. Configuration Group: `wp1-db-import` (will make the db import faster)
 
-# Set up the replacement application server (if necessary)
-
-1. Install docker using [these directions](https://docs.docker.com/engine/install/debian/#install-using-the-repository).
-
 # Import the database from a backup (if necessary)
 
 Follow [these directions](https://github.com/kiwix/operations/wiki/Restore-Wiki-from-a-backup) to access the database borg backups. You will need BitWarden credentials. The name of the backup store is `wp1db`.
@@ -56,4 +52,29 @@ Use the following command, entering the password you chose above, to start resto
 mysql -h 127.0.0.1 -P 4711 -u wp1 -p enwp10_prod < data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/enwp10_prod
 ```
 
-In testing, this took about 7 hours and 7 minutes.
+In testing, this took about 7 hours.
+
+# Set up the replacement application server (if necessary)
+
+1. Install docker using [these directions](https://docs.docker.com/engine/install/debian/#install-using-the-repository).
+2. Create the following directories:
+
+```
+sudo mkdir -p /data/wp1bot /data/code/ /data/wp1bot/db/ /srv/log/wp1bot/ /srv/data/wp1bot/
+```
+
+Note that the `/srv` directory is an NFS mount. The `/data` directory, on the original server, was an attached [Cinder](https://wikitech.wikimedia.org/wiki/Cinder) volume that was needed for other operations on that server, but is not needed for WP1. These paths are hardcoded in `docker-compose.yml` but could be updated there if you're having trouble creating the directories.
+
+3. `cd /data/code` and checkout the wp1 repository: `sudo git clone https://github.com/openzim/wp1.git`
+4. Copy the example credentials: `sudo cp /data/code/wp1/wp1/credentials.py.example /data/wp1bot/credentials.py`
+5. Edit the file (`sudo nano /data/wp1bot/credentials.py`), providing the necessary values (commented out) and deleting the keys: `Environment.DEVELOPMENT`, `Environment.TEST`, and the existing empty `Environment.PRODUCTION` key.
+   1. `WIKIDB` is the Wikipedia replica db, also known as `enwiki_p`. The credentials are your project toolforge credentials, which can be found buy logging into `ssh login.toolforge.org` and reading the file `replica.my.cnf`.
+   2. `WP10DB` is the application database that you restored to Trove. User should be `wp1`, password is the password you set when you restored, host is the Trove host (`ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud` in our example). You can leave out the port (it defaults to 3306 which is where Trove is running).
+   3: `'REDIS': { 'host': 'redis', 'port': 6379 }`
+   4. `'API': { 'user': 'WP 1.0 bot@WP_1.0_Bot', 'pass': ??? }`, TODO: figure out how we would find/reset this password.
+   5. `'MWOAUTH'`: If you've lost this credential, you will need to [register a new OAuth application](https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose/oauth2). The client secret cannot be recovered from any Wikimedia web interface.
+   6. `'SESSION': { 'secret_key': 'any sufficiently long string of random characters, like a password' }`
+   7. TODO: Finish this
+ 
+### Mapping the IP/DNS
+The application server is mapped to a [floating IP address](https://wikitech.wikimedia.org/wiki/Help:Manage_floating_IP_addresses_assigned_to_Cloud_VPS_instances), which allows it to be mapped to its domain, `wp1.openzim.org`. If you are restoring to a new application server, you should go to the [floating IP management screen](https://horizon.wikimedia.org/project/floating_ips/) and detach the IP from the existing (crashed) server and reattach it to your new server.
