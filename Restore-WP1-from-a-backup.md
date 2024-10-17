@@ -55,3 +55,5 @@ Use the following command, entering the password you chose above, to start resto
 ```bash
 mysql -h 127.0.0.1 -P 4711 -u wp1 -p enwp10_prod < data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/enwp10_prod
 ```
+
+In testing, this took about 7 hours and 7 minutes.
