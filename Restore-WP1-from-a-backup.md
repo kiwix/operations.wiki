@@ -47,3 +47,11 @@ ssh -L 4711:ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud:3306 login.toolforge.or
 ```
 
 *NOTE: See [the Wikimedia Cloud docs](https://wikitech.wikimedia.org/wiki/Help:Toolforge/Database#Connecting_to_the_database_replicas) for more information on setting up the tunnel. You will need to have Tools or Toolforge credentials set up in your `~/.ssh/config` file for this to work. See [this help file](https://wikitech.wikimedia.org/wiki/SRE/Production_access#Setting_up_your_access) for details on setting up SSH.*
+
+Find your backup file. Mine was in `/data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/` but if the production trove hostname changes, yours could be different.
+
+Use the following command, entering the password you chose above, to start restoring the database:
+
+```bash
+mysql -h 127.0.0.1 -P 4711 -u wp1 -p enwp10_prod < data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/enwp10_prod
+```
