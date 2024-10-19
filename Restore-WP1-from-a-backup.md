@@ -68,13 +68,43 @@ Note that the `/srv` directory is an NFS mount. The `/data` directory, on the or
 3. `cd /data/code` and checkout the wp1 repository: `sudo git clone https://github.com/openzim/wp1.git`
 4. Copy the example credentials: `sudo cp /data/code/wp1/wp1/credentials.py.example /data/wp1bot/credentials.py`
 5. Edit the file (`sudo nano /data/wp1bot/credentials.py`), providing the necessary values (commented out) and deleting the keys: `Environment.DEVELOPMENT`, `Environment.TEST`, and the existing empty `Environment.PRODUCTION` key.
+6. Edit the `ENV =` line to read `ENV = Environment.PRODUCTION`
    1. `WIKIDB` is the Wikipedia replica db, also known as `enwiki_p`. The credentials are your project toolforge credentials, which can be found buy logging into `ssh login.toolforge.org` and reading the file `replica.my.cnf`.
-   2. `WP10DB` is the application database that you restored to Trove. User should be `wp1`, password is the password you set when you restored, host is the Trove host (`ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud` in our example). You can leave out the port (it defaults to 3306 which is where Trove is running).
-   3: `'REDIS': { 'host': 'redis', 'port': 6379 }`
-   4. `'API': { 'user': 'WP 1.0 bot@WP_1.0_Bot', 'pass': ??? }`, TODO: figure out how we would find/reset this password.
-   5. `'MWOAUTH'`: If you've lost this credential, you will need to [register a new OAuth application](https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose/oauth2). The client secret cannot be recovered from any Wikimedia web interface.
-   6. `'SESSION': { 'secret_key': 'any sufficiently long string of random characters, like a password' }`
-   7. TODO: Finish this
- 
+   1. `WP10DB` is the application database that you restored to Trove. User should be `wp1`, password is the password you set when you restored, host is the Trove host (`ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud` in our example). You can leave out the port (it defaults to 3306 which is where Trove is running).
+   1. `'REDIS': { 'host': 'redis', 'port': 6379 }`
+   1. `'API': { 'user': 'WP 1.0 bot@WP_1.0_Bot', 'pass': ??? }`, TODO: figure out how we would find/reset this password.
+   1. `'MWOAUTH'`: If you've lost this credential, you will need to [register a new OAuth application](https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose/oauth2). The client secret cannot be recovered from any Wikimedia web interface.
+   1. `'SESSION': { 'secret_key': 'any sufficiently long string of random characters, like a password' }`. If you wish users to not be logged out, you need to set the same 'secret_key' as the previous application server.
+   1. For `'CLIENT_URL'`, it should stay the same as the example values. If these values change, you will need to update the `VIRTUAL_HOST` keys in `docker-compose.yml`.
+   1. `'STORAGE'` is the AWS S3 config, where we store created selections and ZIMs. These should be available from Kiwix.
+   1. `'ZIMFARM'` is the credentials for the Zimfarm that is used to create ZIMs. Get these credentials from Kiwix.
+7. Create a file, `/data/wp1bot/db/.wp1db_backup.env` with the following keys (get the values from Kiwix):
+   ```
+   BORGBASE_NAME=
+   BW_CLIENTID=
+   BW_CLIENTSECRET=
+   BW_PASSWORD=
+   BITWARDEN_EMAIL=
+   DATABASES=
+   BACKUP_HOUR=
+   BACKUP_MINUTE=
+   ```
+   For the `DATABASES` key, this should be a MariaDB connection string with the username and password embedded. Use the username/password to the Trove database that you set in the `credentials.py` file above. Eg: `mysql://wp1:passwordstring@ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud/enwp10_prod`
+8. Create another file in the same directory: `/data/wp1bot/db/yoyo.ini` with the following:
+   ```
+   [DEFAULT]
+   sources = /usr/src/app/db/migrations/
+   migration_table = _yoyo_migration
+   batch_mode = off
+   verbosity = 0
+   database = ???
+   ```
+   This time the database connection string (`mysql://user:pass@host/db`) is the application database, as seen in the `WP10DB` key above.
+
+
 ### Mapping the IP/DNS
 The application server is mapped to a [floating IP address](https://wikitech.wikimedia.org/wiki/Help:Manage_floating_IP_addresses_assigned_to_Cloud_VPS_instances), which allows it to be mapped to its domain, `wp1.openzim.org`. If you are restoring to a new application server, you should go to the [floating IP management screen](https://horizon.wikimedia.org/project/floating_ips/) and detach the IP from the existing (crashed) server and reattach it to your new server.
+
+### Starting the app server
+
+1. Follow the [deploy instructions in the README](https://github.com/openzim/wp1?tab=readme-ov-file#updating-production), starting with 'Pull the docker images from docker hub'.
