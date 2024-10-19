@@ -13,6 +13,7 @@ You may need to request additional quota for these steps if the original machine
    1. Select “Launch Instance”
    2. Under “Source” use debian-11-bullseye
    3. Under “Flavor” choose an appropriate number of vCPUs, RAM and disk
+   4. Follow [these instructions](https://wikitech.wikimedia.org/wiki/Help:Security_groups#Assign_a_security_group_to_an_instance) to add your new instance to the 'web' security group (expose ports 80 and 443).
 4. Re-create the database server
    1. Under Database -> Instances
    1. Select “Launch Instance”
