@@ -20,6 +20,14 @@ Modify (with `visudo`) the sudoers configuration to ensure sudoers can sudo with
 %sudo   ALL=(ALL:ALL) NOPASSWD: ALL
 ```
 
+Copy `/root/.ssh/authorized_keys` to `/home/user/.ssh/authorized_keys` and chown it to `user:user`:
+
+```
+mkdir -p /home/user/.ssh
+cp /root/.ssh/authorized_keys /home/user/.ssh/authorized_keys
+chown -R user:user /home/user/.ssh
+```
+
 Add perl package to have shasum utility
 
 ```
