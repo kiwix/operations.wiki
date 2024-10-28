@@ -147,9 +147,11 @@ mdadm --create /dev/md2 --level=0 --raid-devices=2 /dev/nvme0n1p3 /dev/nvme1n1p3
 mdadm --create /dev/md3 --level=6 --raid-devices=4 /dev/sda /dev/sdb /dev/sdc /dev/sdd
 ```
 
+Target:
+![356133544-019b33aa-798a-40d8-bce3-10f72b73402d excalidraw](https://github.com/user-attachments/assets/be1fd286-245a-47c4-b118-bc3b22038854)
+
 Configure LVM:
 ```
-vgcreate ssds_r0 /dev/md2
 vgcreate hdds /dev/md3
 lvcreate -L 30T -n data hdds
 ```
@@ -172,4 +174,32 @@ UUID=f2d49190-2037-4734-b094-aa7160f8bab3 /boot ext3 defaults 0 0
 /dev/hdds/data  /data  ext4  defaults 0 0
 ```
 
-TODO: configure SSD cache (see e.g. https://forum.level1techs.com/t/lvm-raid-with-ssd-cache-guide/149551)
+Configure LVM for SSD cache:
+```
+pvcreate /dev/md2
+vgextend hdds /dev/md2
+lvcreate -L 1.5G -n cache-meta hdds /dev/md2
+lvcreate -l 359035 -n cache hdds /dev/md2
+lvconvert --type cache-pool --poolmetadata hdds/cache-meta hdds/cache
+lvconvert --type cache --cachepool hdds/cache --cachemode writethrough hdds/data
+```
+
+Why 359035 extents in third command? Because we need to keep additionally 384 extents for internal LVM metadata (384 found by running `lvcreate -l 100%FREE` to create the cache LV, and the lvconvert fails with an error speaking about these 384 missing extents), and `ssds_r0` has 359419 free extents after creation of cache-meta (visible with `vgdisplay ssds_r0`).
+
+You can then check status with `lvs --all --options +devices hdds`
+
+```
+  LV                  VG   Attr       LSize  Pool          Origin       Data%  Meta%  Move Log Cpy%Sync Convert Devices
+  [cache_cpool]       hdds Cwi---C--- <1.37t                            0.09   0.38            0.00             cache_cpool_cdata(0)
+  [cache_cpool_cdata] hdds Cwi-ao---- <1.37t                                                                    /dev/md2(384)
+  [cache_cpool_cmeta] hdds ewi-ao----  1.50g                                                                    /dev/md2(0)
+  data                hdds Cwi-aoC--- 30.00t [cache_cpool] [data_corig] 0.09   0.38            0.00             data_corig(0)
+  [data_corig]        hdds owi-aoC--- 30.00t                                                                    /dev/md3(0)
+  [lvol0_pmspare]     hdds ewi-------  1.50g                                                                    /dev/md3(7864320)
+```
+
+Remove the cache when needed (and then you can lvremove if needed):
+```
+lvconvert --splitcache hdds/data
+```
+
