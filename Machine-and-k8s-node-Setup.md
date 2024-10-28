@@ -198,7 +198,7 @@ You can then check status with `lvs --all --options +devices hdds`
   [lvol0_pmspare]     hdds ewi-------  1.50g                                                                    /dev/md3(7864320)
 ```
 
-Remove the cache when needed (and then you can lvremove if needed):
+Should you need / want to remove the cache, this is pretty straightforward when needed (and then you can lvremove / vgreduce / pvremove if needed):
 ```
 lvconvert --splitcache hdds/data
 ```
