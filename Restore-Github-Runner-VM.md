@@ -55,10 +55,11 @@ Login as `user` (**not root**)
 Install the runner in `/etc/actions-runner` (where <your_token> is a token given by github on organization settings -> actions -> runners):
 
 ```
-mkdir /etc/actions-runner && cd /etc/actions-runner
-curl -o actions-runner-linux-arm64-2.320.0.tar.gz -L https://github.com/actions/runner/releases/download/v2.320.0/actions-runner-linux-arm64-2.320.0.tar.gz
-echo "bec1832fe6d2ed75acf4b7d8f2ce1169239a913b84ab1ded028076c9fa5091b8  actions-runner-linux-arm64-2.320.0.tar.gz" | shasum -a 256 -c
-tar xzf ./actions-runner-linux-arm64-2.320.0.tar.gz
+sudo mkdir /etc/actions-runner && cd /etc/actions-runner
+sudo chown user:user /etc/actions-runner
+curl -o actions-runner-linux-x64-2.320.0.tar.gz -L https://github.com/actions/runner/releases/download/v2.320.0/actions-runner-linux-x64-2.320.0.tar.gz
+echo "93ac1b7ce743ee85b5d386f5c1787385ef07b3d7c728ff66ce0d3813d5f46900  actions-runner-linux-x64-2.320.0.tar.gz" | shasum -a 256 -c
+tar xzf ./actions-runner-linux-x64-2.320.0.tar.gz
 ./config.sh --url https://github.com/openzim --token <your_token>
 ```
 
