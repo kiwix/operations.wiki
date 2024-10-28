@@ -38,7 +38,7 @@ apt install perl
 
 ## Docker
 
-Follow normal procedure.
+Follow normal procedure at https://docs.docker.com/engine/install/debian/
 
 Add `user` to `docker` group:
 
