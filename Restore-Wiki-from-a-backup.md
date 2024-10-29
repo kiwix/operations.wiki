@@ -58,7 +58,7 @@ Wiki backup will be extracted to `/data/restore` in this example. It contains:
 
 If needed (e.g. on a Linux box), ensure that you own all restored files:
 ```sh
-chown -R youruser:yourgroup $PWD/data
+sudo chown -R $(id -u -n):$(id -g -n) $PWD/data
 ```
 
 The MySQL dump has no extension ; move it to a more practical location.
