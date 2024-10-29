@@ -2,12 +2,23 @@ Aside from a Zimfarm instance which is not covered in this documentation, WP1 re
 
 This documentation details the procedure to restore everything from scratch. Depending on the failure we are encountering, some parts can obviously be skipped.
 
+# Prerequisites
+
+- admin access to the target wikimedia cloud project (currently `mwoffliner`)
+- a machine (probably in the cloud) with
+  - significant bandwidth to borg servers (contains the backup) and wikimedia cloud (target of the restore)
+  - sufficient space to hold a database backup on local disk (will be stored there temporarily)
+  - mariadb CLI (install with `sudo apt install mariadb-client` if you do not have it yet)
+  - SSH credentials on this machine to access wikimedia cloud machine with SSH (you can add a temporary new key on your user at https://idm.wikimedia.org/keymanagement/
+
+All CLI steps described below are expected to be done on this machine. Anything done in a browser can obviously be done on any machine.
+
 # Recreate mwcurator cloud VPS instance and database
 
 You may need to request additional quota in your cloud project from Wikitech, especially if the original machines are still running. See https://phabricator.wikimedia.org/T375977 for inspiration on how to do it (this is the ticket we opened to request increased quota while building this documentation and testing the restore procedure).
 
 1. Go to https://horizon.wikimedia.org/
-2. Select `mwoffliner` as your project (you must be an admin of this `mwoffliner` project)
+2. Select `mwoffliner` as your project
 3. Re-create the application server
    1. Under Compute -> Instances
    1. Select “Launch Instance”
@@ -27,11 +38,32 @@ You may need to request additional quota in your cloud project from Wikitech, es
 5. Under “Advanced”
    1. Configuration Group: `wp1-db-import` (will make the db import faster)
 
+# Connect to server via SSH
+
+If necessary, alter your ~/.ssh/config file to add new stuff.
+
+Typical configuration looks like this (replace `<your_username>` with your Wikimedia cloud SSH user, see https://wikitech.wikimedia.org/wiki/Help:Accessing_Cloud_VPS_instances for help):
+
+```
+Host bastion.wmcloud.org
+    HostName bastion.wmcloud.org
+    User <your_username>
+
+Host mwcurator
+     HostName mwcurator.mwoffliner.eqiad1.wikimedia.cloud
+     ProxyJump bastion.wmcloud.org
+     User <your_username>
+```
+
+You should now be able to run this command:
+
+```
+ssh mwcurator
+```
+
 # Import the database from a backup
 
 Follow [these directions](https://github.com/kiwix/operations/wiki/Restore-Wiki-from-a-backup) to access the database borg backups. You will need BitWarden credentials. The name of the backup store (borg repository) is `wp1db`.
-
-*NOTE: This step should be performed on a local machine with significant bandwidth to the DB instance AND sufficient storage to hold the database backup files. The application server will not have enough storage to hold the database backup files.*
 
 Find the hostname of your new Trove (database) instance that you created above. This is in Horizon under Databases -> Instances. Click the instance name and you should see something like this:
 
