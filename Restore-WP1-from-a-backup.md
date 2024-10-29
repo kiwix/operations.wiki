@@ -168,7 +168,7 @@ Ideally, you should have a backup of credentials.py. If so, restore it at /data/
 1. Copy the example credentials: `sudo cp /data/code/wp1/wp1/credentials.py.example /data/wp1bot/credentials.py`
 1. Edit the file (`sudo nano /data/wp1bot/credentials.py`), providing the necessary values (commented out) and deleting the keys: `Environment.DEVELOPMENT`, `Environment.TEST`, and the existing empty `Environment.PRODUCTION` key.
 1. Edit the `ENV =` line to read `ENV = Environment.PRODUCTION`
-   1. `WIKIDB` is the Wikipedia replica db, also known as `enwiki_p`. The credentials are your project toolforge credentials, which can be found buy logging into `ssh login.toolforge.org` and reading the file `replica.my.cnf`.
+   1. `WIKIDB` is the Wikipedia replica db, also known as `enwiki_p`. The credentials are your project toolforge credentials, which can be found by logging into `ssh login.toolforge.org` and reading the file `replica.my.cnf`.
    1. `WP10DB` is the application database that you restored to Trove. User should be `wp1`, password is the password you set when you restored, host is the Trove host (`ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud` in our example). You can leave out the port (it defaults to 3306 which is where Trove is running).
    1. `'REDIS': { 'host': 'redis', 'port': 6379 }`
    1. `'API': { 'user': 'WP 1.0 bot@WP_1.0_Bot', 'pass': ??? }`, TODO: figure out how we would find/reset this password.
