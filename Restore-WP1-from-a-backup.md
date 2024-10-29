@@ -28,7 +28,7 @@ You may need to request additional quota in your cloud project from Wikitech, es
    1. Select “Launch Instance”
    2. Under “Source” select appropriate image (currently we use debian-11-bullseye)
    3. Under “Flavor” select an appropriate number of vCPUs, RAM and disk (currently we use g4.cores8.ram16.disk20)
-   4. Under ”Security groups”, add the `web` security group to the instance to expose ports 80 and 443 (more details in [these instructions](https://wikitech.wikimedia.org/wiki/Help:Security_groups#Assign_a_security_group_to_an_instance) ().
+   4. Under ”Security groups”, add the `web` security group to the instance to expose ports 80 and 443 (more details in [these instructions](https://wikitech.wikimedia.org/wiki/Help:Security_groups#Assign_a_security_group_to_an_instance).
 4. Re-create the database server
    1. Under Database -> Instances
    1. Select “Launch Instance”
@@ -40,7 +40,7 @@ You may need to request additional quota in your cloud project from Wikitech, es
       2. Initial Admin User: `wp1`
       3. Password: generate a secure password externally and paste in. Write it down, you'll need it later of course.
 5. Under “Advanced”
-   1. Configuration Group: `wp1-db-import` (will make the db import faster)
+   1. Configuration Group: `wp1-db-import` (will make the db import faster, make sure to remove this config after the restore)
 
 # Connect to server via SSH
 
@@ -136,7 +136,7 @@ Set up an SSH tunnel to that database host, through your toolforge account. You 
 ssh -L 3306:ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud:3306 login.toolforge.org
 ```
 
-*NOTE: See [the Wikimedia Cloud docs](https://wikitech.wikimedia.org/wiki/Help:Toolforge/Database#Connecting_to_the_database_replicas) for more information on setting up the tunnel. You will need to have Tools or Toolforge credentials set up in your `~/.ssh/config` file for this to work. See [this help file](https://wikitech.wikimedia.org/wiki/SRE/Production_access#Setting_up_your_access) for details on setting up SSH.*
+*NOTE: See [the Wikimedia Cloud docs](https://wikitech.wikimedia.org/wiki/Help:Toolforge/Database#Connecting_to_the_database_replicas_from_your_own_computer) for more information on setting up the tunnel. You will need to have Tools or Toolforge credentials set up in your `~/.ssh/config` file for this to work. See [this help file](https://wikitech.wikimedia.org/wiki/SRE/Production_access#Setting_up_your_access) for details on setting up SSH.*
 
 Find your backup file. Mine was in `$PWD/data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/` but if the production trove hostname changes, yours could be different.
 
