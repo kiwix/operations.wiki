@@ -65,9 +65,65 @@ You should now be able to run this command:
 ssh mwcurator
 ```
 
-# Import the database from a backup
+# Restore the database from a backup
 
-Follow [these directions](https://github.com/kiwix/operations/wiki/Restore-Wiki-from-a-backup) to access the database borg backups. You will need BitWarden credentials. The name of the backup store (borg repository) is `wp1db`.
+## Set-up credentials
+
+Backups are in borgbase. To download them, you need the read-only credentials:
+
+```sh
+# those are all static values you need to enter
+# those are all for the _slave_ (aka readonly) bitwarden account
+export BW_CLIENTID=user.xxxxxxxxx
+export BW_CLIENTSECRET=xxxxxxxxxxxx
+export BW_PASSWORD=xxxxxxxxxxxx
+```
+
+## Select a backup
+
+```sh
+docker run -v $PWD/data/restore:/restore:rw -e BW_CLIENTID=$BW_CLIENTID -e BW_CLIENTSECRET=$BW_CLIENTSECRET -e BW_PASSWORD=$BW_PASSWORD ghcr.io/kiwix/borg-backup restore --name wp1db --list
+```
+
+`wp1db` is the name of the Borgbase repository in which we archive the WP1 backups.
+
+Output would look like
+
+```
+List avaible archives ...
+Remote: Warning: Permanently added the ECDSA host key for IP address '94.130.217.50' to the list of known hosts.
+Warning: Attempting to access a previously unknown unencrypted repository!
+Do you want to continue? [yN] yes (from BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK)
+wp1db__backup__2022-12-31T04:00:51   Sat, 2022-12-31 04:00:53 [6bf09f64fa4fd04215bb07f47e2bea7a217e83ce664b09bf6f5af4c35bdf5db8]
+wp1db__backup__2023-10-31T04:12:10   Tue, 2023-10-31 04:12:13 [0ef5c9bfee8d5694136d32895a21965a1d79471a2ab2b0552ff9617a8b692579]
+wp1db__backup__2023-11-30T04:04:01   Thu, 2023-11-30 04:04:03 [b7f6962236a5755a27b838f6848d24251ddd38238e3c513a02881defe8aa581c]
+...
+wp1db__backup__2024-10-27T04:01:41   Sun, 2024-10-27 04:01:43 [f63300f6eb97a8e41079f115eab1a6c23188772490211ce4e630ed49b622fe4b]
+wp1db__backup__2024-10-28T04:03:10   Mon, 2024-10-28 04:03:13 [a99d5a77c156c26ab20da82de3f68759fffcfd098be9de575322713a77557a9d]
+wp1db__backup__2024-10-29T04:01:27   Tue, 2024-10-29 04:01:29 [23da787371ea4921913b2d299b643a35dcb4e8adf9c037923ef815cbad72e984]```
+
+Choose one based on its date.
+
+**Note**: the archive name is the first column (stops at first space), e.g. `wp1db__backup__2024-10-29T04:01:27`.
+
+
+## Extract a Backup file
+
+With your selected archive name, download+extract it to your filesystem:
+
+```sh
+docker run -v $PWD/data/restore:/restore:rw -e BW_CLIENTID=$BW_CLIENTID -e BW_CLIENTSECRET=$BW_CLIENTSECRET -e BW_PASSWORD=$BW_PASSWORD ghcr.io/kiwix/borg-backup restore --name wp1db --extract "wp1db__backup__2024-10-29T04:01:27"
+```
+
+Wiki backup will be extracted to `$PWD/data/restore` in this example. It contains:
+- a dump of the Mysql database
+
+If needed (e.g. on a Linux box), ensure that you own all restored files:
+```sh
+sudo chown -R $(id -u -n):$(id -g -n) $PWD/data
+```
+
+## Restore the backup to DB instance
 
 Find the hostname of your new Trove (database) instance that you created above. This is in Horizon under Databases -> Instances. Click the instance name and you should see something like this:
 
@@ -81,7 +137,7 @@ ssh -L 3306:ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud:3306 login.toolforge.or
 
 *NOTE: See [the Wikimedia Cloud docs](https://wikitech.wikimedia.org/wiki/Help:Toolforge/Database#Connecting_to_the_database_replicas) for more information on setting up the tunnel. You will need to have Tools or Toolforge credentials set up in your `~/.ssh/config` file for this to work. See [this help file](https://wikitech.wikimedia.org/wiki/SRE/Production_access#Setting_up_your_access) for details on setting up SSH.*
 
-Find your backup file. Mine was in `/data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/` but if the production trove hostname changes, yours could be different.
+Find your backup file. Mine was in `$PWD/data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/` but if the production trove hostname changes, yours could be different.
 
 Use the following command, entering the password you chose above, to start restoring the database:
 
@@ -89,9 +145,7 @@ Use the following command, entering the password you chose above, to start resto
 pv data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/enwp10_prod | mariadb -h 127.0.0.1 -P 3306 -u wp1 -p enwp10_prod
 ```
 
-You will have a visual progress bar.
-
-In testing, this took about 7 hours.
+With `pv`, you will have a visual progress bar. In testing, this took about 7 hours.
 
 # Set up the replacement application server
 
