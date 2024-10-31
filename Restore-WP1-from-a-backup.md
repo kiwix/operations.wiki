@@ -53,6 +53,10 @@ Host bastion.wmcloud.org
     HostName bastion.wmcloud.org
     User <your_username>
 
+Host login.toolforge.org
+    HostName login.toolforge.org
+    User <your_username>
+
 Host mwcurator
      HostName mwcurator.mwoffliner.eqiad1.wikimedia.cloud
      ProxyJump bastion.wmcloud.org
@@ -64,6 +68,8 @@ You should now be able to run this command:
 ```
 ssh mwcurator
 ```
+
+login.toolforge.org will be used to access the database.
 
 # Restore the database from a backup
 
@@ -157,13 +163,13 @@ With `pv`, you will have a visual progress bar. In testing, this took about 7 ho
 sudo mkdir -p /data/wp1bot /data/code/ /data/wp1bot/db/ /srv/log/wp1bot/ /srv/data/wp1bot/
 ```
 
-Note that the `/srv` directory is an NFS mount. The `/data` directory, on the original server, was an attached [Cinder](https://wikitech.wikimedia.org/wiki/Cinder) volume that was needed for other operations on that server, but is not needed for WP1. These paths are hardcoded in `docker-compose.yml` but could be updated there if you're having trouble creating the directories.
+Note that the `/srv` directory is an NFS mount. The `/data` directory, on the original server, is an attached [Cinder](https://wikitech.wikimedia.org/wiki/Cinder) volume that is needed for other operations on that server (wp1_selection_tools), but is not needed for WP1 service itself. These paths are hardcoded in `docker-compose.yml` but could be updated there if you're having trouble creating the directories.
 
 3. `cd /data/code` and checkout the wp1 repository: `sudo git clone https://github.com/openzim/wp1.git`
 
 # Restore credentials.py on worker machine
 
-Ideally, you should have a backup of credentials.py. If so, restore it at /data/wp1bot/credentials.py. If not follow steps below.
+Ideally, you should have a backup of credentials.py. If so, restore it at `/data/wp1bot/credentials.py`. If not follow steps below (and/or read documentation in the example file `credentials.py.example`).
 
 1. Copy the example credentials: `sudo cp /data/code/wp1/wp1/credentials.py.example /data/wp1bot/credentials.py`
 1. Edit the file (`sudo nano /data/wp1bot/credentials.py`), providing the necessary values (commented out) and deleting the keys: `Environment.DEVELOPMENT`, `Environment.TEST`, and the existing empty `Environment.PRODUCTION` key.
@@ -177,80 +183,6 @@ Ideally, you should have a backup of credentials.py. If so, restore it at /data/
    1. For `'CLIENT_URL'`, it should stay the same as the example values. If these values change, you will need to update the `VIRTUAL_HOST` keys in `docker-compose.yml`.
    1. `'STORAGE'` is the AWS S3 config, where we store created selections and ZIMs. These should be available from Kiwix.
    1. `'ZIMFARM'` is the credentials for the Zimfarm that is used to create ZIMs. Get these credentials from Kiwix.
-
-Sample configuration with masked credentials:
-
-```
-from wp1.environment import Environment
-
-ENV = Environment.PRODUCTION
-
-CREDENTIALS = {
-    Environment.PRODUCTION: {
-        # Database credentials for the wikipedia replica database.
-        'WIKIDB': {
-            'user': '******',
-            'password': '****************',
-            'host': 'enwiki.analytics.db.svc.eqiad.wmflabs',
-            'db': 'enwiki_p',
-        },
-        # Database credentials for the enwp10 project/application database.
-        'WP10DB': {
-            'user': '***',
-            'password': '********************************',
-            'host': 'tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud',
-            'db': 'enwp10_prod',
-        },
-
-        'REDIS': {
-            'host': 'redis',
-            'port': 6379,
-        },
-
-        # WMF wiki OAuth credentials.
-        'API': {
-          'user': 'WP 1.0 bot@WP_1.0_Bot',
-          'pass': '********************************',
-        },
-
-        # Credentials for authentication through mwoauth.
-        'MWOAUTH': {
-            'consumer_key': '********************************',
-            'consumer_secret': '****************************************',
-        },
-
-        # Secret key for session.
-        'SESSION': {
-            'secret_key': '************************************************',
-        },
-
-        # Client side url used for redirection in login process.
-        'CLIENT_URL': {
-            'domains': ['http://wp1.openzim.org', 'https://wp1.openzim.org'],
-            'homepage': 'https://wp1.openzim.org/#/',
-            's3': 'https://org-kiwix-wp1.s3.us-west-1.wasabisys.com',
-            'api': 'https://api.wp1.openzim.org',
-        },
-
-        # Configuration for the storage backend for storing selection lists.
-        'STORAGE': {
-            'key': '********************',
-            'secret': '****************************************',
-            'bucket': 'org-kiwix-wp1',
-        },
-
-        # Server URL and credentials for the Zim Farm that will be used to create
-        # ZIM files from materializes selections.
-        'ZIMFARM': {
-            'url': 'https://api.farm.zimit.kiwix.org/v1',
-            's3_url': 'https://s3.us-west-1.wasabisys.com/org-kiwix-zimit',
-            'user': '***',
-            'password': '********',
-            'hook_token': '********************',
-        },
-    },
-}
-```
 
 # Restore wp1db_backup.env
 
@@ -291,3 +223,5 @@ The application server is mapped to a [floating IP address](https://wikitech.wik
 # Starting the app server
 
 1. Follow the [deploy instructions in the README](https://github.com/openzim/wp1?tab=readme-ov-file#updating-production), starting with 'Pull the docker images from docker hub'.
+
+Note that SSL certificates are automatically retrieved by `lets-encrypt`. This will work only once the domains (wp1.openzim.org, api.wp1.openzim.org) are correctly routed to the machine. If needed, restart the container to restart certificates issuance.
