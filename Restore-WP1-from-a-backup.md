@@ -136,10 +136,10 @@ Find the hostname of your new Trove (database) instance that you created above. 
 
 ![image](https://github.com/user-attachments/assets/17e18ef8-59ee-404d-bbb4-081ddc3cd111)
 
-Set up an SSH tunnel to that database host, through your toolforge account. You can use the command:
+Set up an SSH tunnel to that database host, through your toolforge bastion. For this you need a free TCP port on your machine, noted `<LOCAL_PORT>` in command below. By default, you can use 3306 but any free (and bindable) TCP port will work. You can use the command:
 
 ```
-ssh -L 3306:ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud:3306 login.toolforge.org
+ssh -L <LOCAL_PORT>:ofi3zurkdgo.svc.trove.eqiad1.wikimedia.cloud:3306 login.toolforge.org
 ```
 
 *NOTE: See [the Wikimedia Cloud docs](https://wikitech.wikimedia.org/wiki/Help:Toolforge/Database#Connecting_to_the_database_replicas_from_your_own_computer) for more information on setting up the tunnel. You will need to have Tools or Toolforge credentials set up in your `~/.ssh/config` file for this to work. See [this help file](https://wikitech.wikimedia.org/wiki/SRE/Production_access#Setting_up_your_access) for details on setting up SSH.*
@@ -149,7 +149,7 @@ Find your backup file. Mine was in `$PWD/data/restore/root/.borgmatic/mysql_data
 Use the following command, entering the password you chose above, to start restoring the database:
 
 ```bash
-pv data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/enwp10_prod | mariadb -h 127.0.0.1 -P 3306 -u wp1 -p enwp10_prod
+pv data/restore/root/.borgmatic/mysql_databases/tdlqt33y3nt.svc.trove.eqiad1.wikimedia.cloud/enwp10_prod | mariadb -h 127.0.0.1 -P <LOCAL_PORT> -u wp1 -p enwp10_prod
 ```
 
 With `pv`, you will have a visual progress bar. In testing, this took about 7 hours.
