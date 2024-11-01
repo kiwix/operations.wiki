@@ -32,7 +32,7 @@ You may need to request additional quota in your cloud project from Wikitech, es
 4. Re-create the database server
    1. Under Database -> Instances
    1. Select “Launch Instance”
-   2. Under “Volume Size”, choose an appropriate number of GB to handle the size of the database (currently we use 60 GB)
+   2. Under “Volume Size”, choose an appropriate number of GB to handle the size of the database (currently DB is configured with 75 GB)
    3. Under “Datastore”, choose `mariadb`
    4. Under “Flavor”, choose an appropriate number of vCPUs, RAM and disk (currently we use `g4.cores2.ram4.disk20 | 4GB RAM`).
    5. Under “Initialize Databases”
