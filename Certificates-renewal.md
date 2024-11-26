@@ -1,0 +1,1 @@
+- [Apple](https://github.com/kiwix/kiwix-apple/wiki/Certificates-renewal) ones for macOS/iOS apps.
