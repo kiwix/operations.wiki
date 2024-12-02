@@ -5,6 +5,9 @@ This describes how to restore from a "blank" storage node, supposing the machine
 - install latest Debian
   - RAID 1 for /boot (512M)
   - RAID 5 for / (the rest)
-- wait for RAID array synchronization to complete (it consumes lots of IOs)
+- you can wait for RAID array synchronization to complete (it consumes lots of IOs, but Dec. 2024 incident seems to have proven it was not necessary to wait + taking a LOT of time)
   - `mdadm --detail /dev/md1`
-- 
+- restore ZIMs from a Kiwix mirror
+  - as of Dec. 2024, mirrors.dotsrc.org is our fastest mirror from France, and it has a 20Gps connection to the Internet, so it is capable to "fill" the classic 1Gbps our server typically has ; it also has the advantage of containing all our ZIMs and other data.
+  - sample command to restore all wikipedia ZIMs in current folder: `rsync -vrlptD -n rsync://mirrors.dotsrc.org/kiwix/zim/wikipedia/ .`
+  - to observe bandwidth consumption, you might use `iptraf` (go to `Detailed interface statistics` for summary per interface with a detail between incoming and outgoing rates)
