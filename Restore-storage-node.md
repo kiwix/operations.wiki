@@ -5,6 +5,7 @@ This describes how to restore from a "blank" storage node, supposing the machine
 - install latest Debian
   - RAID 1 for /boot (512M)
   - RAID 5 for / (the rest)
+- follow standard machine installation procedure: https://github.com/kiwix/operations/wiki/Machine-and-k8s-node-Setup
 - you can wait for RAID array synchronization to complete (it consumes lots of IOs, but Dec. 2024 incident seems to have proven it was not necessary to wait + taking a LOT of time)
   - `mdadm --detail /dev/md1`
 - restore ZIMs from a Kiwix mirror
