@@ -136,7 +136,7 @@ spec:
 ## Restore
 
 - Cleanup the volume on disk
-- Move the dump file to the volume folder
+- Move the dump file to the volume folder `/var/lib/postgres/data/dump.sql`
 - Cleanup the dump
   - the problem is that the dump is created for PG16 while we still use PG11
   - there is some errors in `CREATE DATABASE` statements
