@@ -86,17 +86,9 @@ Check the DB structure and data using any postgres client ([DBeaver](https://dbe
 
 ## Production Restore Procedure
 
-**If the zimfarm is running**
+**If the mirrorbrain is running**
 - shutdown the API deployment by scaling it to `0`.
 - shutdown the postgres sts by scaling it to `0`.
-- Cleanup the volume
-- Move the dump file to the volume folder
-- Start the postgres sts by scaling it to `1`
-- Open a shell on the postgres container
-- Restore the dump `pg_restore -U zimfarm -d zimfarm /var/lib/postgresql/data/zimfarm`
-- Start a PortForward and ensure the data is there
-- Check the DB structure and data using any postgres client
-- Start the zimfarm API by scaling it to `1`
 
 ## Downloading dump into volume
 
@@ -140,3 +132,33 @@ spec:
       nodeSelector:
         k8s.kiwix.org/role: "services"
 ```
+
+## Restore
+
+- Cleanup the volume on disk
+- Move the dump file to the volume folder
+- Cleanup the dump
+  - the problem is that the dump is created for PG16 while we still use PG11
+  - there is some errors in `CREATE DATABASE` statements
+  - search for `LOCALE_PROVIDER` or `LOCALE` arguments in `CREATE DATABASE` statements and remove them
+  - e.g. `CREATE DATABASE template1 WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';` must be transformed into `CREATE DATABASE template1 WITH TEMPLATE = template0 ENCODING = 'UTF8';`
+
+As of Dec. 2024
+```
+77:CREATE DATABASE template1 WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';
+177:CREATE DATABASE mirrorbrain WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';
+293017:CREATE DATABASE postgres WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';
+```
+
+- Start the postgres sts 
+  - comment out special `command`
+  - comment out special `initContainers`
+  - apply the STS
+- Open a shell on the postgres container
+- Restore the dump `psql -f /var/lib/postgres/data/dump.sql`
+- Start a PortForward and ensure the data is there
+- Check the DB structure and data using any postgres client
+- Restart the postgres STS without special commented-out lines (as in repo)
+
+- QQQ
+
