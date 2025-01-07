@@ -4,7 +4,7 @@ When there is a new Matomo release, we have to deploy it on our infrastructure (
 - update Matomo version in [kiwix/container-images](https://github.com/kiwix/container-images) (update the Dockerfile AND the github CI default tag on `main` branch)
 - let matomo image build
   - matomo-log-analytics image will also be rebuild automatically, but this is deployed automatically since it is a cronjob using `latest` image
-- deploy the new image by modifying versions in [kiwix/k8s](https://github.com/kiwix/k8s)
+- deploy the new image by modifying versions in [kiwix/operations](https://github.com/kiwix/operations)
 - open Matomo web UI 
 - click the "update available" button (only available if you are signed-in)
 - trigger new version deployment (DB changes):
