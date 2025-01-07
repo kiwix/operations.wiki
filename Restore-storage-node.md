@@ -14,3 +14,9 @@ This describes how to restore from a "blank" storage node, supposing the machine
   - to observe bandwidth consumption, you might use `iptraf` (go to `Detailed interface statistics` for summary per interface with a detail between incoming and outgoing rates)
 - delete all cronjobs, statefulsets, deployments, pvcs and pvs linked to the lost node
   - you will need `k patch pvc zim-receiver-pvc -n zim -p '{"metadata":{"finalizers":null}}'` to force finalization of the PVC
+- create nginx-logs folder structure:
+  - `mkdir -p /data/nginx-logs/{download-kiwix,download-openzim,library-kiwix}`
+  - `mkdir -p /data/nginx-logs/archives/{download-kiwix,download-openzim,library-kiwix}`
+- change ownership of files for upload folders:
+  - `chown -R 1000:1000 /data/tmp/ci /data/download/release /data/download/nightly`
+  - `chown -R 999 /data/zim-receiver/zim`
