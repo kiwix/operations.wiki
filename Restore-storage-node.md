@@ -18,5 +18,5 @@ This describes how to restore from a "blank" storage node, supposing the machine
   - `mkdir -p /data/nginx-logs/{download-kiwix,download-openzim,library-kiwix}`
   - `mkdir -p /data/nginx-logs/archives/{download-kiwix,download-openzim,library-kiwix}`
 - change ownership of files for upload folders:
-  - `chown -R 1000:1000 /data/tmp/ci /data/download/release /data/download/nightly`
+  - `chown -R 1000:1000 /data/tmp/ci /data/download/release /data/download/nightly /data/openzim/release /data/openzim/nightly /data/openzim/wp1`
   - `chown -R 999 /data/zim-receiver/zim`
