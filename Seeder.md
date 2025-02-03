@@ -39,7 +39,7 @@ WantedBy=sockets.target
 ```
 
 - Reload systemd `systemctl daemon-reload`
-- Start it `systemctl start node_exporter.service`
+- Enable and Start it `systemctl enable --now node_exporter.service && systemctl enable --now node_exporter.socket`
 
 #### [S.M.A.R.T-disk-monitoring-for-Prometheus](https://github.com/micha37-martins/S.M.A.R.T-disk-monitoring-for-Prometheus/tree/master)
 
@@ -100,4 +100,4 @@ WantedBy=multi-user.target
 ```
 
 - Reload systemd `systemctl daemon-reload`
-- Start it `systemctl start prometheus.service`
+- Enable and Start it `systemctl enable --now prometheus.service`
