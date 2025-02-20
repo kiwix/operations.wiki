@@ -34,6 +34,12 @@ Add perl package to have shasum utility
 apt install perl
 ```
 
+Add venv so your jobs can run isolated python code (version depends on host)
+
+```sh
+apt install python3.11-venv
+```
+
 # Install dependencies needed by your jobs
 
 ## Docker
