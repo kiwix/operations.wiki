@@ -82,4 +82,8 @@ You can then check status with:
 sudo ./svc.sh status
 ```
 
+# Configure Workflows
 
+Each label you set on the runner in the GH Runner setting can be used in the `runs_on:` command of a job (inside a workflow). Default labels include `self-hosted` so you can simply change from `runs_on: ubuntu-24.04` to `runs_on: self-hosted`
+
+By default, self-hosted runners are not reachable from public repositories. Change the `Default` Runner Group in GH settings to allow it or use a dedicated Runner Group
