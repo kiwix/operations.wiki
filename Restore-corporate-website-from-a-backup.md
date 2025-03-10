@@ -14,3 +14,7 @@ Protocol version: 10
 PHP as of March 2025: [CyonPHP-March2025.pdf](https://github.com/user-attachments/files/19163446/CyonPHP-March2025.pdf)
 
 Procedure below will assume you have access to something equivalent.
+
+Data for both components is stored in BorgBase:
+- `website-wordpress-db`: database
+- `website-files`: static files
