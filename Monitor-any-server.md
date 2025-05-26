@@ -54,3 +54,44 @@ WantedBy=multi-user.target
 
 - Reload systemd `systemctl daemon-reload`
 - Enable and Start it `systemctl enable --now kiwix_prometheus.service`
+
+
+## node_exporter
+
+- [Download `node_exporter`](https://prometheus.io/download/#node_exporter) and move binary to `/usr/local/lib/kiwix_monitoring/`
+- Add username and Group `useradd -M -U kiwix_node_exporter -s /usr/sbin/nologin`
+- Change ownership of binary `chown kiwix_node_exporter:kiwix_node_exporter /usr/local/lib/kiwix_monitoring/node_exporter`
+- Make sure its executable `chmod +x /usr/local/lib/kiwix_monitoring/node_exporter`
+- Create data folder `mkdir -p /var/lib/kiwix_node_exporter/textfile_collector`
+- Change data folder perms `chown -R kiwix_node_exporter:kiwix_node_exporter /var/lib/kiwix_node_exporter/textfile_collector`
+- Add systemd service `/etc/systemd/system/kiwix_node_exporter.service`
+
+```ini
+[Unit]
+Description=Kiwix Node Exporter
+Requires=kiwix_node_exporter.socket
+
+[Service]
+User=kiwix_node_exporter
+ExecStart=/usr/local/lib/kiwix_monitoring/node_exporter --web.systemd-socket --collector.textfile.directory=/var/lib/kiwix_node_exporter/textfile_collector
+
+[Install]
+WantedBy=multi-user.target
+```
+
+- Add systemd socket `/etc/systemd/system/kiwix_node_exporter.socket`
+
+```ini
+[Unit]
+Description=Node Exporter
+
+[Socket]
+ListenStream=9100
+
+[Install]
+WantedBy=sockets.target
+```
+
+- Reload systemd `systemctl daemon-reload`
+- Enable and Start it `systemctl enable --now kiwix_node_exporter.socket && systemctl enable --now kiwix_node_exporter.service`
+
