@@ -40,8 +40,8 @@ Documentation=https://prometheus.io/docs/introduction/overview/
 After=network-online.target
 
 [Service]
-User=kiwix-prometheus
-Group=kiwix-prometheus
+User=kiwix_prometheus
+Group=kiwix_prometheus
 Restart=on-failure
 ExecStart=/usr/local/lib/kiwix_monitoring/prometheus \
   --config.file=/etc/kiwix_prometheus.yml \
