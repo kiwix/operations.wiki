@@ -35,13 +35,13 @@ The password here must be obtained from [Grafana Cloud *Add new Connection*](htt
 
 ```ini
 [Unit]
-Description=Prometheus Server
+Description=Kiwix Prometheus Server
 Documentation=https://prometheus.io/docs/introduction/overview/
 After=network-online.target
 
 [Service]
-User=prometheus
-Group=prometheus
+User=kiwix-prometheus
+Group=kiwix-prometheus
 Restart=on-failure
 ExecStart=/usr/local/lib/kiwix-monitoring/prometheus \
   --config.file=/etc/kiwix-prometheus.yml \
