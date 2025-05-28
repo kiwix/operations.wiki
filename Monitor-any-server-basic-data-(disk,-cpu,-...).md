@@ -1,6 +1,10 @@
 
 - create folder to store all our monitoring binaries `/usr/local/lib/kiwix_monitoring` (mandatory to isolate them from other binaries especially the ones automatically installed on WMF cloud which do have their own prometheus and node-exporter) `mkdir -p /usr/local/lib/kiwix_monitoring`
 
+This recipe will install:
+- prometheus, with its web UI running on http://localhost:9091 and querying node_exporter below on localhost:9101
+- node_exporter, exposing metrics from node on localhost:9101 (activated on-demand by the nice systemd socket)
+
 ## Prometheus
 
 - [Download Prometheus](https://prometheus.io/download/#prometheus) and move promtool and prometheus binaries to `/usr/local/lib/kiwix_monitoring` 
