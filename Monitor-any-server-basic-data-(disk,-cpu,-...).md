@@ -46,8 +46,8 @@ Restart=on-failure
 ExecStart=/usr/local/lib/kiwix_monitoring/prometheus \
   --config.file=/etc/kiwix_prometheus.yml \
   --storage.tsdb.path=/var/lib/kiwix_prometheus/data \
-  --storage.tsdb.retention.time=30d
-  --web.listen-address=":9091"
+  --storage.tsdb.retention.time=30d \
+  --web.listen-address="localhost:9091"
 
 [Install]
 WantedBy=multi-user.target
@@ -87,7 +87,7 @@ WantedBy=multi-user.target
 Description=Node Exporter
 
 [Socket]
-ListenStream=9101
+ListenStream=127.0.0.1:9101
 
 [Install]
 WantedBy=sockets.target
