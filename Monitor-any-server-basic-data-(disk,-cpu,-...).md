@@ -18,9 +18,9 @@ global:
 scrape_configs:
   - job_name: node
     static_configs:
-      - targets: ['localhost:9100']
+      - targets: ['localhost:9101']
         labels:
-          instance: demo.hotspot.kiwix.org
+          instance: <your_instance_label>
 
 remote_write:
   - url: 'https://prometheus-prod-24-prod-eu-west-2.grafana.net/api/prom/push'
@@ -86,7 +86,7 @@ WantedBy=multi-user.target
 Description=Node Exporter
 
 [Socket]
-ListenStream=9100
+ListenStream=9101
 
 [Install]
 WantedBy=sockets.target
