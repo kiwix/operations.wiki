@@ -7,7 +7,7 @@ Should this fail for any reason, we may need to manually re-import the logs. Thi
 - Start [manual-log-uploader](https://github.com/kiwix/k8s/blob/main/zim/manual-log-uploader.job.yaml) and attach to shell
 - export `MATOMO_SITE_ID` to the site you're targeting
 - Logs for date YYYY-MM-DD is in file `/var/log/nginx/<project>/access.log-YYYY-MM-<DD+1>.gz`
-- Extract the gzip file
+- Extract the gzip file (you need to do it from the machine itself since FS is readonly from within container)
 - set `LOG_PATH` to full path of the extracted file
 - set `HOST` to the domain-name of the website
 - run `import-log`
