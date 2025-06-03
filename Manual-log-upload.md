@@ -36,4 +36,5 @@ kubectl delete job manual-log-uploader
 MATOMO_SITE_ID=2 HOST=download.kiwix.org
 MATOMO_SITE_ID=6 HOST=download.openzim.org
 MATOMO_SITE_ID=13 HOST=library.kiwix.org
+MATOMO_SITE_ID=16 HOST=browse.library.kiwix.org
 ```
