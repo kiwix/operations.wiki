@@ -2,7 +2,7 @@ A few services are not using [matomo](https://stats.kiwix.org) directly but rely
 
 Should this fail for any reason, we may need to manually re-import the logs. This describes the procedure.
 
-- Must be one of [download-kiwix](https://github.com/kiwix/k8s/blob/main/zim/download-kiwix/upload-kiwix-logs.cronjob.yaml), [download-openzim](https://github.com/kiwix/k8s/blob/main/zim/download-openzim/upload-openzim-logs.cronjob.yaml), [library-kiwix](https://github.com/kiwix/k8s/blob/main/zim/library/upload-library-logs.cronjob.yaml)
+- Must be one of [download-kiwix](https://github.com/kiwix/k8s/blob/main/zim/download-kiwix/upload-kiwix-logs.cronjob.yaml), [download-openzim](https://github.com/kiwix/k8s/blob/main/zim/download-openzim/upload-openzim-logs.cronjob.yaml), [library-kiwix](https://github.com/kiwix/k8s/blob/main/zim/library/upload-library-logs.cronjob.yaml), [demo-library-kiwix](https://github.com/kiwix/k8s/blob/main/zim/library/upload-demo-library-logs.cronjob.yaml)
 - Date(s) to re-import should be less than 30d (see [downloads-logrotate](https://github.com/kiwix/k8s/blob/main/zim/downloads-logrotate.cronjob.yaml))
 - Start [manual-log-uploader](https://github.com/kiwix/k8s/blob/main/zim/manual-log-uploader.job.yaml) and attach to shell
 - export `MATOMO_SITE_ID` to the site you're targeting
