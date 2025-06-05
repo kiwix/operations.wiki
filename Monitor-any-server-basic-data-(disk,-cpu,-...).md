@@ -84,7 +84,7 @@ ExecStart=/usr/local/lib/kiwix_monitoring/node_exporter --web.systemd-socket --c
 WantedBy=multi-user.target
 ```
 
-Note the `--no-collector.*` settings ; these are used to reduce the amount of metrics exposed following https://github.com/kiwix/operations/issues/427 incident.
+_Note the `--no-collector.*` flags ; these are used to reduce the amount of metrics exposed following https://github.com/kiwix/operations/issues/427 incident._
 
 - Add systemd socket `/etc/systemd/system/kiwix_node_exporter.socket`
 
