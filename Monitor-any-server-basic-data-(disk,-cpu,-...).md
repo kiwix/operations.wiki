@@ -78,11 +78,13 @@ Requires=kiwix_node_exporter.socket
 
 [Service]
 User=kiwix_node_exporter
-ExecStart=/usr/local/lib/kiwix_monitoring/node_exporter --web.systemd-socket --collector.textfile.directory=/var/lib/kiwix_node_exporter/textfile_collector
+ExecStart=/usr/local/lib/kiwix_monitoring/node_exporter --web.systemd-socket --collector.textfile.directory=/var/lib/kiwix_node_exporter/textfile_collector --no-collector.netdev --no-collector.netclass --no-collector.softnet
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+Note the `--no-collector.*` settings ; these are used to reduce the amount of metrics exposed following https://github.com/kiwix/operations/issues/427 incident.
 
 - Add systemd socket `/etc/systemd/system/kiwix_node_exporter.socket`
 
