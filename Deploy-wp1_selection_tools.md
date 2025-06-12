@@ -32,4 +32,9 @@ Should you want to run it immediately, you can start it with something like the 
 sudo docker exec -it wp1_selection_tools /usr/bin/flock -w 0 /dev/shm/cron.lock /build_all_selections.sh
 ```
 
+or to build only one language selection (e.g. `en` here, note that `en` must be run before other selections for proper operation):
+
+```
+sudo docker exec -it wp1_selection_tools /usr/bin/flock -w 0 /dev/shm/cron.lock /build_selections.sh en
+```
 
