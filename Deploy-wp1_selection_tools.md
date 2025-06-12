@@ -8,7 +8,7 @@ If you want to deploy a new version of the image on `mwcurator`, you first have 
 
 ```
 sudo docker image pull ghcr.io/openzim/wp1_selection_tools
-sudo docker stop
+sudo docker stop wp1_selection_tools
 sudo docker rm wp1_selection_tools
 ```
 
