@@ -6,8 +6,8 @@ Our _regular_ Code Signing certificate expiring on 2024-08-27, we have switched 
 
 - `ESIGNER_USERNAME` (`kiwixbot`)
 - `ESIGNER_PASSWORD`
-- `ESIGNER_CREDENTIAL_ID`
-- `ESIGNER_TOTP_SECRET`
+- `ESIGNER_CREDENTIAL_ID` # obtained in WebUI (unders Signing Credentials) or via CodeSignTool (see manual signing below)
+- `ESIGNER_TOTP_SECRET`  # generated in WebUI
 
 ### Single GA step
 
@@ -66,6 +66,14 @@ The following are additional information for documentation's sake.
 - Our certificate is an `OV Code Signing` (Organization Validation). Docs very frequently mention `EV Code Signing` (Extended Validation). AFAIK, there is no difference in signing and tools so consider EVCS applicable in docs.
 - we have **very limited quota** of signings available (240 per year for all Kiwix softwares). **Don't sign for fun. Only sign releases**.
 
+### Renewing certificate
+
+The renewing process is quite obscure. After we've paid for renewal, we have to submit documents again and await validation (about a week).
+The certificate is then visible in the WebUI.
+
+**There is nothing to change on signing side after a renewal, everything is transparent.**
+
+To be confirmed but apparently signatures are counted off the *old* certificate until it expires and then only the *new* one is used. So it's safe to renew a couple months before expiration.
 
 ## How to track signing quota?
 
