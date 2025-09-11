@@ -33,7 +33,7 @@ remote_write:
       password: 'glc_xxxxxxxxxxxxxxxxxxxxxxx'
 ```
 
-`<your_instance_label>` must be repalced by a meaningful label for the machine at hand, by default the machine DNS name.
+`<your_instance_label>` must be replaced by a meaningful label for the machine at hand, by default the machine DNS name.
 
 The password here must be obtained from [Grafana Cloud *Add new Connection*](https://kiwixorg.grafana.net/connections/add-new-connection) wizard. You should select *Hosted Prometheus Metrics*. In the *Set the configuration* section, choose *Create a new token* and one will be created (in [Cloud Access Policies](https://kiwixorg.grafana.net/a/grafana-auth-app)) and showed to you with the proper encoding (starts with `glc_`. Just copy that part.
 
