@@ -93,6 +93,8 @@ Retrieve `deploy.yaml` for Scaleway matching your new version, e.g. https://gith
 
 Backport changes to https://github.com/kiwix/k8s/blob/main/nginx-ingress/deploy.yaml
 
+Delete `ingress-nginx-admission-create` and `ingress-nginx-admission-patch` jobs if they exists (they can't be patched).
+
 Deploy with `kubectl apply -f nginx-ingress/deploy.yaml`
 
 ### Upgrade cert manager
@@ -102,3 +104,11 @@ Check changelog at https://cert-manager.io/docs/releases/
 ```
 kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/<version>/cert-manager.yaml
 ```
+
+Check certificate renewal is still working:
+
+```
+cmctl renew -n test test-k8s-kiwix-org
+```
+
+Go to https://test.k8s.kiwix.org
