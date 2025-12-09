@@ -2,6 +2,30 @@
 
 We suppose you have a freshly installed Debian machine / VM
 
+
+### Scaleway
+
+On Scaleway, machines are configured with 2 RAID1 volumes for `/boot` and `/`. With the current setup, we want the two 1TB SSD to be on RAID0 for cache+building dir.
+
+```sh
+# /!\ following is example only. assumes /dev/md1 is composed of /dev/sda3 and /dev/sdb3
+
+# check status of md1
+mdadm --detail /dev/md1
+# we need to wait until it's clean (synced)
+
+# change level to zero. will remove one member
+mdadm /dev/md1 --grow --level=0
+# check the name of the device that got removed
+mdadm --detail /dev/md1
+# and add it back
+mdadm /dev/md1 --grow --raid-devices=2 --add /dev/sda3
+# should answer that it's now RAID4.
+# Wait for it to rebuild again and indicates raid0 with 2 members
+mdadm --detail /dev/md1
+mdadm --detail /dev/md1
+```
+
 ### Basic machine configuration
 
 Follow the normal node setup procedure (up to what is specific to k8s): https://github.com/kiwix/k8s/wiki/Machine-and-k8s-node-Setup
