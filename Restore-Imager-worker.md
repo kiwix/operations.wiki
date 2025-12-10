@@ -44,7 +44,7 @@ to S3) so it is kept by admins in their Key Vault
 
 Sample file:
 
-```
+```sh
 USERNAME="--------------"
 PASSWORD="--------------"
 CONTAINER="imager-worker"
@@ -56,20 +56,28 @@ S3_SECRET_KEY="--------------------"
 
 Restore the startup script from https://github.com/offspot/imager-service/blob/main/contrib/imager-worker-restart.sh to /usr/local/bin/imager-worker-restart
 
-```
-wget -O /usr/local/bin/imager-worker-restart https://raw.githubusercontent.com/offspot/imager-service/main/contrib/imager-worker-restart.sh
+```sh
+curl -L -o /usr/local/bin/imager-worker-restart https://raw.githubusercontent.com/offspot/imager-service/main/contrib/imager-worker-restart.sh
 chmod +x /usr/local/bin/imager-worker-restart
+mkdir -p /data/imager
 ```
 
 ### Cache policy
 
 Restore the startup script from https://raw.githubusercontent.com/offspot/imager-service/main/contrib/cache-policy.yaml to /data/cache/policy.yaml
 
-```
-wget -O /data/cache/policy.yaml https://raw.githubusercontent.com/offspot/imager-service/main/contrib/cache-policy.yaml
+```sh
+mkdir -p /data/cache
+curl -L -o /data/cache/policy.yaml https://raw.githubusercontent.com/offspot/imager-service/main/contrib/cache-policy.yaml
 ```
 
 ### Add worker IP to Wasabi whitelist
 
-If worker IP has changed, update the Wasabi policy containing IP whitelists (remove old worker IP / add new worker IP): arn:aws:iam::100000050990:policy/CardshopWorkers
+If worker IP has changed, update the Wasabi policy containing IP whitelists (remove old worker IP / add new worker IP): `arn:aws:iam::100000050990:policy/CardshopWorkers`
+
+## Running
+
+```sh
+imager-worker-restart
+```
 
