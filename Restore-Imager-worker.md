@@ -24,6 +24,9 @@ mdadm /dev/md1 --grow --raid-devices=2 --add /dev/sda3
 # Wait for it to rebuild again and indicates raid0 with 2 members
 mdadm --detail /dev/md1
 mdadm --detail /dev/md1
+
+# then resize the filesystem to grow up to the array size
+resize2fs -f -p /dev/md1
 ```
 
 ### Basic machine configuration
