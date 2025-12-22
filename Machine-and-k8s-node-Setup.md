@@ -49,6 +49,10 @@ mount -a
 ls -l /data
 ```
 
+- if not monitored as k8s node, add basic monitoring:
+
+https://github.com/kiwix/operations/wiki/Monitor-any-server-basic-data-(disk,-cpu,-...)
+
 ## Configure k8s 
 
 - execute Scaleway installation tool
