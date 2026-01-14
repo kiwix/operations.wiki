@@ -364,7 +364,7 @@ UUID=9c2a7e53-1ea1-418e-8f21-dcc0d9e90d43 /boot           ext4    defaults      
 
 ```sh
 # disable swap in initramfs
-❯ echo “RESUME=none” > /etc/initramfs-tools/conf.d/resume
+❯ echo RESUME=none > /etc/initramfs-tools/conf.d/resume
 ```
 
 ```sh
