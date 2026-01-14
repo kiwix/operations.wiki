@@ -37,6 +37,8 @@ EOF
 echo "sshd: ALL" | tee -a /etc/hosts.deny
 ```
 
+- if RAID layout is not to your liking, consider [Setting up a custom RAID](Setup-custom-RAID-on-Scaleway)
+
 - if external block storage
 
 ```sh
@@ -49,9 +51,7 @@ mount -a
 ls -l /data
 ```
 
-- if not monitored as k8s node, add basic monitoring:
-
-https://github.com/kiwix/operations/wiki/Monitor-any-server-basic-data-(disk,-cpu,-...)
+- if not monitored as k8s node, [add basic monitoring](Monitor-any-server-basic-data-(disk,-cpu,-...)
 
 ## Configure k8s 
 
@@ -102,7 +102,7 @@ kubectl label node NODENAME k8s.kiwix.org/role=MYROLE
 systemctl enable kubelet.service
 ```
 
-## Special setup for dedicated machines on Hetzner
+## [obsolete] Special setup for dedicated machines on Hetzner
 
 (configuration below is the one from storage2 node, to be adapted)
 
