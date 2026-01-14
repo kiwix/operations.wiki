@@ -51,7 +51,7 @@ mount -a
 ls -l /data
 ```
 
-- if not monitored as k8s node, [add basic monitoring](Monitor-any-server-basic-data-(disk,-cpu,-...)
+- if not monitored as k8s node, [add basic monitoring](Monitor-any-server-basic-data-(disk,-cpu,-...))
 
 ## Configure k8s 
 
