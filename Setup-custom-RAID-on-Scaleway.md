@@ -378,6 +378,7 @@ UUID=9c2a7e53-1ea1-418e-8f21-dcc0d9e90d43 /boot           ext4    defaults      
 # exit chroot
 ❯ exit
 
+❯ cd /
 ❯ umount /mnt/new_root/boot
 ❯ umount /mnt/new_root/dev
 ❯ umount /mnt/new_root/proc
