@@ -361,6 +361,7 @@ stats            matomo-archive                   stats
 ## mwcurator-b
 
 - [wp1](https://wp1.openzim.org)
+- [wp1-selection-tool](https://github.com/openzim/wp1_selection_tools)
 
 ## mwoffliner1b
 
