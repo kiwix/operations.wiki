@@ -3,7 +3,7 @@ Last checked for accuracy: 2026-01-19
 | Name | Role | IP  | Provider | Datacenter | Model | Disk | RAM | Bandwidth | OS  | Fs  | Cost |
 | ---  | ---  | --- | ---      | ---        | ---   | ---  | --- | ---       | --- | --- | ---  |
 | [`bastion`](#bastion) | node (`system`) | `bastion.kiwix.org` | Scaleway | `PAR 2` | `DEV-1-M` | 40GB Block | 4G | 300Mbps |Bookworm | `/` (37G) | 19€/m |
-| `control-plane` | SCW-managed | `api.scw.k8s.kiwix.org` | Scaleway | - | `Kosmos` | - | - | - | - | - | 180€/m |
+| `control-plane` | SCW-managed | `api.scw.k8s.kiwix.org` | Scaleway | - | `Kosmos` | - | - | - | - | - | 105€/m |
 | [`imager-worker`](#imager-worker) | standalone | `worker.imager.kiwix.org` | Scaleway | `PAR 2` | `EM-B112X-SSD` | 2 x 1 TB SSD | 192G | 1Gbps | Trixie | `/` raid 1 (1.9T) | 95€/m |
 | [`storage`](#storage) ⚠️ | node (`storage`) | `storage.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L110X-SATA` | 4 x 12 TB HDD | 96G | 1Gbps | Bookworm | `/` raid5 (32.7T) | 132€/m |
 | [`SRV-M`](#SRV-M) | node (`master`) | `srv-m.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L101X-SATA` | 2 x 6 TB HDD | 96G | 1Gbps | Trixie | `/data` raid0 (10.7T) | 44€/m |
