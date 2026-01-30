@@ -2,7 +2,8 @@ Last checked for accuracy: 2026-01-19
 
 | Name | Role | IP  | Provider | Datacenter | Model | Disk | RAM | Bandwidth | OS  | Fs  | Cost |
 | ---  | ---  | --- | ---      | ---        | ---   | ---  | --- | ---       | --- | --- | ---  |
-| [`bastion`](#bastion) | node (`system`) | `bastion.kiwix.org` | Scaleway | `PAR 2` | `DEV-1-M` | 40GB Block | 4G | 300Mbps |Bookworm | `/` (37G) | 19€/m |
+| [`bastion`](#bastion) | node (`system`) | `bastion.kiwix.org` | Scaleway | `PAR 2` | `DEV-1-M` | 40GB Block | 4G | 300Mbps | Bookworm | `/` (37G) | 19€/m |
+| [`proxy6`](#proxy6) | standalone | `proxy6.kiwix.org` | Scaleway | `WAW 2` | `STARDUST-1-S` | 10GB Block | 1G | 100Mbps | Trixie | `/` (10G) | 4€/m |
 | `control-plane` | SCW-managed | `api.scw.k8s.kiwix.org` | Scaleway | - | `Kosmos` | - | - | - | - | - | 105€/m |
 | [`imager-worker`](#imager-worker) | standalone | `worker.imager.kiwix.org` | Scaleway | `PAR 2` | `EM-B112X-SSD` | 2 x 1 TB SSD | 192G | 1Gbps | Trixie | `/` raid 1 (1.9T) | 95€/m |
 | [`storage`](#storage) ⚠️ | node (`storage`) | `storage.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L110X-SATA` | 4 x 12 TB HDD | 96G | 1Gbps | Bookworm | `/` raid5 (32.7T) | 132€/m |
@@ -38,6 +39,11 @@ debug            debug-network-tools-daemonset-5ktgm                          sc
 zimfarm          status-deployment-68bf96c9fd-rdsjk                           scw-kiwix-prod-foreign-fd47028c64314d1d98b4cbd
 zimit            status-deployment-567f555599-9l2dk                           scw-kiwix-prod-foreign-fd47028c64314d1d98b4cbd
 ```
+
+## proxy6
+
+- [proxy6.kiwix.org](https://github.com/kiwix/operations/wiki/IPv6-Proxy) IPv6 SOCKS5 Proxy
+
 
 ## imager-worker
 
