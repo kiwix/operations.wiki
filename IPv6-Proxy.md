@@ -3,7 +3,7 @@ Given GitHub Actions workers are not connected via IPv6, we need a way to make I
 
 We have thus deployed a [SOCKS5 proxy server](https://github.com/heiher/hev-socks5-server) that can be connected to via IPv4 and transforms traffic into IPv6.
 
-It is deployed on `proxy6` server (smallest possible instance at SCW).
+It is deployed on [`proxy6`](https://github.com/kiwix/operations/tree/main/proxy6) server (smallest possible instance at SCW).
 
 ## Usage
 
