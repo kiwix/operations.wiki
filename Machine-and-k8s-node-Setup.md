@@ -33,6 +33,7 @@ sshd: bastion.kiwix.org
 sshd: 51.159.132.199
 sshd: [2001:bc8:1200:570a::1]
 sshd: 185.15.56.0/24
+sshd: 2a02:ec80:a000::/56
 EOF
 echo "sshd: ALL" | tee -a /etc/hosts.deny
 ```
