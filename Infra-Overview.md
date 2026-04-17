@@ -9,7 +9,7 @@ Last checked for accuracy: 2026-01-19
 | [`storage`](#storage) ⚠️ | node (`storage`) | `storage.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L110X-SATA` | 4 x 12 TB HDD | 96G | 1Gbps | Bookworm | `/` raid5 (32.7T) | 132€/m |
 | [`SRV-M`](#SRV-M) | node (`master`) | `srv-m.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L101X-SATA` | 2 x 6 TB HDD | 96G | 1Gbps | Trixie | `/data` raid0 (10.7T) | 44€/m |
 | [`SRV-S`](#SRV-S) | node (`dlservices`) | `srv-s.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-A116X-SSD` | 2 x 1TB SSD | 32G | 500Mbps | Trixie | `/data` raid1 (828G) | 28€/m |
-| [`SRV-B`](#SRV-B) | node (`browser`) | `srv-b.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L105X-SATA` | 4 x 6TB SSD | 96G | 1Gbps | Trixie | `/data` raid10 (10.7T) | 77€/m |
+| [`SRV-B`](#SRV-B) | node (`browser`) | `srv-b.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L105X-SATA` | 4 x 6TB HDD | 96G | 1Gbps | Trixie | `/data` raid10 (10.7T) | 77€/m |
 | [`sisyphus`](#sisyphus) | standalone | `worker.zimit.kiwix.org` | Dedibox | `DC5` | `Start-2-M-SSD` | 1 x 250GB SSD | 16G | 250Mbps | Bookworm | `/` (237G) | 27€/m |
 | [`services`](#services) | node (`services`) | `services.k8s.kiwix.org` | Dedibox | `DC5` | `Pro-5-S` | 3 x 250GB SSD | 32G | 300Mbps | Bullseye | `/` raid5 (463G) | 70€/m |
 | [`stats`](#stats) | node (`stats`) | `stats.k8s.kiwix.org` | Dedibox | `DC5` | `Pro-5-S-LE` | 2 x 250GB SSD | 32G | 300Mbps | Bullseye | `/` raid1 (237G) | 61€/m |
