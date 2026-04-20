@@ -58,14 +58,15 @@ ls -l /data
 
 - execute Scaleway installation tool
 
-(below is a copy of [Scaleway procedure](https://www.scaleway.com/en/docs/containers/kubernetes/how-to/edit-kosmos-cluster/), program is also backed-up at https://dev.kiwix.org/node-agent_linux_amd64_2023_08_31)
+(below is a copy of [Scaleway procedure](https://www.scaleway.com/en/docs/containers/kubernetes/how-to/edit-kosmos-cluster/)
 
-Note that this is the new procedure (as of September 2023), only used on `system` and `storage2` nodes for now. Other nodes (`stats`, `services` and `storage`) have been provisioned with an older tool/procedure.
+Note that this changes a lot and servers haven't all been setup with the same procedure.
 
-1. Retrieve the node-agent program (suffix can be either amd64 or arm64 depending on the node architecture).
+1. Retrieve the k8s-agent program (suffix can be either amd64 or arm64 depending on the node architecture).
 
 ```sh
-wget https://scwcontainermulticloud.s3.fr-par.scw.cloud/node-agent_linux_amd64 && chmod +x node-agent_linux_amd64
+wget -O /usr/local/bin/k8s-agent https://github.com/scaleway/k8s-agent/releases/latest/download/k8s-agent_linux_amd64 && chmod +x /usr/local/bin/k8s-agent
+
 ```
 
 2. Export the required environment variables. Replace the values where needed.
@@ -75,7 +76,7 @@ export POOL_ID=4a574aa5-737e-4993-961a-1a8d629ee4ea POOL_REGION=fr-par SCW_SECRE
 
 3. Execute the program to attach the node to the Multi-cloud pool.
 ```sh
-sudo -E ./node-agent_linux_amd64 -loglevel 0 -no-controller
+sudo -E /usr/local/bin/k8s-agent -kosmos
 ```
 
 - Await addition of node on Scaleway (status=`ready` != status=`creating`)
