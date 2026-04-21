@@ -142,23 +142,14 @@ spec:
   - there is some errors in `CREATE DATABASE` statements
   - search for `LOCALE_PROVIDER` or `LOCALE` arguments in `CREATE DATABASE` statements and remove them
   - e.g. `CREATE DATABASE template1 WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';` must be transformed into `CREATE DATABASE template1 WITH TEMPLATE = template0 ENCODING = 'UTF8';`
-
-As of Dec. 2024
-```
-77:CREATE DATABASE template1 WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';
-177:CREATE DATABASE mirrorbrain WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';
-293017:CREATE DATABASE postgres WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';
-```
+  - remove all lines starting with `\restrict` `\unrestrict` or `SET transaction_timeout`
 
 - Start the postgres sts 
   - comment out special `command`
   - comment out special `initContainers`
   - apply the STS
 - Open a shell on the postgres container
-- Restore the dump `psql -f /var/lib/postgres/data/dump.sql`
+- Restore the dump `psql -U mirrorbrain -f /var/lib/postgresql/data/dump.sql`
 - Start a PortForward and ensure the data is there
 - Check the DB structure and data using any postgres client
 - Restart the postgres STS without special commented-out lines (as in repo)
-
-- QQQ
-
