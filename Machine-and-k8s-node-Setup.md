@@ -1,7 +1,7 @@
 ## Machine / VM setup
 
 - Setup a Debian host on a single partition
-- comment-out swap entries in /etc/fstab
+- comment-out swap entries in /etc/fstab if machine is a k8s worker
 - `mount -a`
 - `timedatectl set-timezone UTC`
 - `apt update && apt upgrade -y`
