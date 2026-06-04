@@ -54,6 +54,8 @@ ls -l /data
 
 - if not monitored as k8s node, [add basic monitoring](Monitor-any-server-basic-data-(disk,-cpu,-...))
 
+- add machine disks to [disk monitoring dashboard](https://kiwixorg.grafana.net/d/8ee7e349-af68-4aac-8eba-23c561cedbc0/disk-bytes-usage): [instructions](https://github.com/kiwix/operations/blob/main/grafana/snippets/disk-bytes-dashboard.md)
+
 ## Configure k8s 
 
 - execute Scaleway installation tool
