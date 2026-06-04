@@ -1,4 +1,4 @@
-⚠️ ** THIS IS OBSOLETE** ⚠️
+⚠️ **THIS IS OBSOLETE** ⚠️
 
 This is an **overview** with high level information. Actual implementation may defer and Helm Charts or k8s manifests (in that order) should be trusted.
 
