@@ -1,3 +1,5 @@
+⚠️ ** THIS IS OBSOLETE** ⚠️
+
 This is an **overview** with high level information. Actual implementation may defer and Helm Charts or k8s manifests (in that order) should be trusted.
 
 - All the infrastructure is hosted at Scaleway (split over Elements and Dedibox)
