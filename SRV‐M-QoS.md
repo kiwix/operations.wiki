@@ -104,6 +104,28 @@ tc class add dev eno1 parent 1:1 classid 1:90 htb rate 1gbit ceil 1gbit prio 0
 
 You would want to combine this with other tweaks like limiting others or assigning one's traffic to this lane
 
+> [!WARNING]
+> When adding IP-related rules, it is important to use internet-routed IPs and not the other LAN-only ones from the kube or kilo.
+> It does not work.
+> If the machine are both on `PAR2` routing will remain in the DC.
+
+## Example
+
+In June 2026, `SRV-B` dies and we had to sync all ZIMs from `SRV-M` to it. In order to minimize the sync duration, we decided to limit outgoing traffic to the very minimum and only let `SRV-B` consume everything.
+
+```
+# traffic with SRV-B IP goes to :10
+tc filter add dev eno1 protocol ip parent 1: prio 1 u32 match ip dst 51.159.104.204 flowid 1:10
+
+# all other classes (:20, :30 and its children :31 and :32) all set to 10mbps
+tc class replace dev eno1 parent 1: classid 1:20 htb rate 10mbit ceil 10mbit prio 2
+tc class replace dev eno1 parent 1: classid 1:30 htb rate 10mbit ceil 10mbit prio 2
+tc class replace dev eno1 parent 1:30 classid 1:31 htb rate 10mbit ceil 10mbit prio 3
+tc class replace dev eno1 parent 1:30 classid 1:32 htb rate 10mbit ceil 10mbit prio 4
+```
+
+In retrospect, it would have been better to sync from another mirror first as to not disrupt regular traffic.
+
 ## References
 
 - https://www.man7.org/linux/man-pages/man8/tc.8.html
