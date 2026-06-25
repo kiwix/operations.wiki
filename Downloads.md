@@ -16,7 +16,7 @@ Except for the ZIM Catalog (see below), all those download services are simple n
 >
 > It's the best solution for everybody: ensures data integrity, fastest and doesn't impose bandwith and resources stress our servers and mirrors. ⬇️
 
-## Releases
+# Releases
 
 There are **permalinks for all releases**, in the form of `/release/{folder}/{versionless-filename}` redirecting to the last version of the matching file.
 
@@ -51,7 +51,7 @@ d8b5a7b9116088ece27a0e66d51ac704  kiwix-macos_3.15.1.dmg
 
 All releases are also available **via FTP and rsync** (see Catalog below).
 
-## Nightly builds
+# Nightly builds
 
 Both Kiwix and openZIM softwares offers nightly builds.
 
@@ -79,7 +79,7 @@ There are **permalinks to the last version** in the form of `/{lang}wiki/*` redi
 location: https://wp1.download.openzim.org/enwiki_2026-06/customs/computer.tsv
 ```
 
-## ZIM Catalog
+# ZIM Catalog
 
 The [Kiwix Catalog](https://get.kiwix.org/solutions/catalog/) is the collection of ZIM files that are publicly available and integrated into Kiwix readers.
 
