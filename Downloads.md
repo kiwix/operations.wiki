@@ -10,7 +10,7 @@
 
 Except for the ZIM Catalog (see below), all those download services are simple nginx HTTP servers running on said server.
 
-> [!NOTE]
+> [!IMPORTANT]
 >
 > Use BitTorrent to download ZIM files!
 >
@@ -116,7 +116,7 @@ The fastest way to hack on the Catalog is to retrieve it completely:
 100  451k  100  451k    0     0   473k      0 --:--:-- --:--:-- --:--:--  473k
 ```
 
-> [!WARNING]
+> [!CAUTION]
 >
 > The OPDS API is a **critical piece** in Kiwix's infrastructure in that it is called by every Kiwix reader user at launch and relied upon by the apps to download files.
 >
@@ -134,11 +134,15 @@ The *current* list of mirrors is available at [`mirrors.json`](https://lb.downlo
 
 Mirrors that *could* serve you are then sorted by their **score**. The score is based on how fast it usually is (median) to download from this mirror from all the countries it is serving. [mirrors-qa](https://mirrors-qa.kiwix.org/) provides this data.
 
+> [!NOTE]
+>
+> We're always looking for additional mirrors, especially in Asia. [Learn more](https://github.com/kiwix/operations/wiki/Mirroring) about joining-up.
+
 Each file served by the load-balancer is accompanied by metadata. 
 
 | Endpoint | Value |
 | --- | --- |
-| [`?mirrorlist`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim?mirrorlist) | Web page showing all metadata and the list of mirrors that *could* serve you |
+| [`.mirrorlist`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim.mirrorlist) | Web page showing all metadata and the list of mirrors that *could* serve you |
 | [`.meta4`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim.meta4) | [Metalink](https://en.wikipedia.org/wiki/Metalink) v4 file that contains metadata, pieces digests and mirror links |
 | [`.metalink`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim.metalink) | [Metalink](https://en.wikipedia.org/wiki/Metalink) v3 file that contains metadata, pieces digests and mirror links |
 | [`.md5`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim.md5) | [MD5](https://en.wikipedia.org/wiki/MD5) checksum digest (hex) |
