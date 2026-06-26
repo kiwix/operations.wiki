@@ -1,3 +1,11 @@
+<div align="center"><strong>
+
+[Downloads](https://github.com/kiwix/operations/wiki/Downloads) | [Mirroring](https://github.com/kiwix/operations/wiki/Mirroring) | [Load-balancer](https://github.com/kiwix/operations/wiki/Load%E2%80%90balancer)
+
+</strong></div>
+
+---
+
 | Files | Location | Server |
 | ---  | --- | --- |
 | Kiwix releases | [https://mirror.download.kiwix.org/release/](https://mirror.download.kiwix.org/release/) | `SRV-M` |
