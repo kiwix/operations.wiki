@@ -6,7 +6,8 @@
 | openZIM releases | [https://download.openzim.org/release/](https://download.openzim.org/release/) | `SRV-M` |
 | openZIM nightly | [https://download.openzim.org/nightly/](https://download.openzim.org/nightly/) | `SRV-M` |
 | openZIM wp1 | [https://wp1.download.openzim.org/](https://wp1.download.openzim.org/) | `SRV-B` |
-| ZIM catalog | [https://lb.download.kiwix.org/zim/](https://lb.download.kiwix.org/zim/) | `SRV-S` (no files) and mirrors |
+| ZIM files | [https://lb.download.kiwix.org/zim/](https://lb.download.kiwix.org/zim/) | `SRV-S` (load-balancer, no files) |
+| ZIM files | [https://mirror.download.kiwix.org/zim/](https://mirror.download.kiwix.org/zim/) | `SRV-M` (our mirror) |
 
 Except for the ZIM Catalog (see below), all those download services are simple nginx HTTP servers running on said server.
 
