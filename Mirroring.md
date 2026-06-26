@@ -1,3 +1,11 @@
+<div align="center"><strong>
+
+[Downloads](https://github.com/kiwix/operations/wiki/Downloads) | [Mirroring](https://github.com/kiwix/operations/wiki/Mirroring) | [Load-balancer](https://github.com/kiwix/operations/wiki/Load%E2%80%90balancer)
+
+</strong></div>
+
+---
+
 If you are considering *mirroring* ZIM files, please read the [Downloads](https://github.com/kiwix/operations/wiki/Downloads) page before.
 
 **URL**: `rsync://master.download.kiwix.org/download.kiwix.org/`
