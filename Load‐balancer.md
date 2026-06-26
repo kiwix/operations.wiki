@@ -1,3 +1,11 @@
+<div align="center"><strong>
+
+[Downloads](https://github.com/kiwix/operations/wiki/Downloads) | [Mirroring](https://github.com/kiwix/operations/wiki/Mirroring) | [Load-balancer](https://github.com/kiwix/operations/wiki/Load%E2%80%90balancer)
+
+</strong></div>
+
+---
+
 > [!NOTE]
 >
 > This is an internal doc about how the load-balancer is implemented. Please read [Downloads](https://github.com/kiwix/operations/wiki/Downloads) first. 
