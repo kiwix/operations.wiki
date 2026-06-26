@@ -220,6 +220,68 @@ Any advanced operation or query to the DB will require opening a port-forward.
 - Manually add `Server` entry.
 - Create a new probe-then-scan job
 
+When creating the `Server` entry, you have to set a `score`. Start with `100` and after [mirrors-qa](https://mirrors-qa.kiwix.org/) has run, update it. Unless for very low values that we use to reduce exposure, the score is the output of mirrors-qa and is the median speed to download from countries in the serving-countries list. It's divided by 1024 because the DB fields was not designed for this.
+The higher the score, the more likely the mirror will be selected.
+
+```sql
+INSERT INTO server 
+(
+    identifier, -- we use hostname 
+    baseurl, -- HTTPs URL people will download from. `/zim/wikipedia/xxx.zim` will be appended
+    baseurl_rsync, -- read-only rsync URL for scan to work with. Should contain `zim` folder
+    enabled, -- whether mirror is enabled or not
+    status_baseurl, -- changed by probe
+    region, -- continent, see list in region table
+    country, -- country code, see list in country table
+    asn, -- AS Number, we dont use it
+    prefix, -- IP prefix, we dont use it
+    score, -- priority score. start with 100 then use mirrors-qa
+    scan_fpm, -- number of files scanned per minute, start with 0
+    comment, -- we dont use it
+    operator_name, -- org/person sponsoring the mirror
+    operator_url, -- its URL
+    public_notes, -- we dont use it
+    admin, -- admin name
+    admin_email, -- admin email. very important to contact
+    lat, -- latitude, if avail
+    lng, -- longitude, if avail
+    country_only, -- whether mirror serves only its own country
+    region_only, -- whether mirror serves only its own region
+    as_only, -- whether mirror serves only its own AS
+    prefix_only, -- whether mirror serves only its own IP prefix
+    other_countries, -- comma-separated list of contry codes. It's an additional list on top of *_only
+    file_maxsize, -- ZIM file size over which this mirror will not be considered
+)
+VALUES
+(
+    'mirror.free.fr',
+    'https://mirror.free.fr/kiwix',
+    'rsync://mirror.free.fr/kiwix',
+    true,
+    false,
+    'eu',
+    'fr',
+    0,
+    '',
+    100,
+    0,
+    '',
+    'Free',
+    'https://oss.free.fr/',
+    '',
+    'Jean Doux',
+    'jean@free.fr',
+    NULL,
+    NULL,
+    false,
+    true,
+    false,
+    false,
+    'cn',
+    0,
+);
+```
+
 ## When is a ZIM visible in LB?
 
 - ZIM journey starts in the CMS
