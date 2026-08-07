@@ -11,8 +11,8 @@ There are two services deployed, one that proxies only to IPv6 and one that prox
 
 | Protocols | Hostname | Port | Sample URL |
 | --- | --- | --- | --- |
-| IPv6 | `proxy6.kiwix.org` | `1080` (socks5 default) | `socks5h://USER:PASS@proxy.kiwix.org` |
-| IPv6+IPv4 | `proxy6.kiwix.org` | `1081` | `socks5h://USER:PASS@proxy.kiwix.org:1081` |
+| IPv6 | `proxy6.kiwix.org` | `1080` (socks5 default) | `socks5h://USER:PASS@proxy6.kiwix.org` |
+| IPv6+IPv4 | `proxy6.kiwix.org` | `1081` | `socks5h://USER:PASS@proxy6.kiwix.org:1081` |
 
 In this example, we're using `socks5h` which means to also proxy DNS requests.
 
