@@ -6,7 +6,6 @@ Last checked for accuracy: 2026-01-19
 | [`proxy6`](#proxy6) | standalone | `proxy6.kiwix.org` | Scaleway | `WAW 2` | `STARDUST-1-S` | 10GB Block | 1G | 100Mbps | Trixie | `/` (10G) | 4€/m |
 | `control-plane` | SCW-managed | `api.scw.k8s.kiwix.org` | Scaleway | - | `Kosmos` | - | - | - | - | - | 105€/m |
 | [`imager-worker`](#imager-worker) | standalone | `worker.imager.kiwix.org` | Scaleway | `PAR 2` | `EM-B112X-SSD` | 2 x 1 TB SSD | 192G | 1Gbps | Trixie | `/` raid 1 (1.9T) | 95€/m |
-| [`storage`](#storage) ⚠️ | node (`storage`) | `storage.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L110X-SATA` | 4 x 12 TB HDD | 96G | 1Gbps | Bookworm | `/` raid5 (32.7T) | 132€/m |
 | [`SRV-M`](#SRV-M) | node (`master`) | `srv-m.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L105X-SATA` | 4 x 6 TB HDD | 96G | 1Gbps | Trixie | `/data` raid0 (21.7T) | 44€/m |
 | [`SRV-S`](#SRV-S) | node (`dlservices`) | `srv-s.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-A116X-SSD` | 2 x 1TB SSD | 32G | 500Mbps | Trixie | `/data` raid1 (828G) | 28€/m |
 | [`SRV-B`](#SRV-B) | node (`browser`) | `srv-b.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-L105X-SATA` | 4 x 6TB HDD | 96G | 1Gbps | Trixie | `/data` raid5 (16.3T) | 77€/m |
