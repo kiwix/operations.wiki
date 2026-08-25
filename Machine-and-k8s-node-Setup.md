@@ -30,8 +30,8 @@ EOF
 cat <<EOF | tee -a /etc/hosts.allow
 sshd: localhost
 sshd: bastion.kiwix.org
-sshd: 51.159.132.199
-sshd: [2001:bc8:1200:570a::1]
+sshd: 151.115.144.205
+sshd: [2001:bc8:1210:db71:dc00:ff:fe99:433e]
 sshd: 185.15.56.0/24
 sshd: 2a02:ec80:a000::/56
 EOF
