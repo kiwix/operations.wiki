@@ -40,7 +40,9 @@ echo "sshd: ALL" | tee -a /etc/hosts.deny
 
 - if RAID layout is not to your liking, consider [Setting up a custom RAID](Setup-custom-RAID-on-Scaleway)
 
-- if external block storage
+## External block storage
+
+If using external block storage, configure it appropriatly
 
 ```sh
 lsblk -f
@@ -52,28 +54,13 @@ mount -a
 ls -l /data
 ```
 
+## Monitoring
+
 - if not monitored as k8s node, [add basic monitoring](Monitor-any-server-basic-data-(disk,-cpu,-...))
 - add machine disks to [disk monitoring dashboard](https://kiwixorg.grafana.net/d/8ee7e349-af68-4aac-8eba-23c561cedbc0/disk-bytes-usage): [instructions](https://github.com/kiwix/operations/blob/main/grafana/snippets/disk-bytes-dashboard.md)
-- if not a k8s node but using docker
 
-Make sure to store its data in `/data` and rotate logs. Sample `/etc/docker/daemon.json`:
 
-```json
-{
-  "data-root": "/data/docker-root",
-  "log-driver": "json-file",
-  "log-opts": {
-    "max-size": "1g",
-    "max-file": "4"
-  }
-}
-```
-
-Change containerd data folder in /etc/containerd/config.toml, by adding following line
-
-```
-root = "/data/containerd-root" # set folder of your choice, must be fully empty / available for containerd
-```
+## Logs
 
 - decide if systemd-journald default log strategy should be amended 
 
@@ -93,7 +80,32 @@ size of the respective file system, but each of the calculated
 default values is capped to 4G.
 ``` 
 
+## Docker outside k8s
+
+If not a k8s node but using docker.
+
+Make sure to store its data in `/data` and rotate logs. Sample `/etc/docker/daemon.json`:
+
+```json
+{
+  "data-root": "/data/docker-root",
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "1g",
+    "max-file": "4"
+  }
+}
+```
+
+Change containerd data folder in /etc/containerd/config.toml, by adding following line (consider moving content of /var/lib/containerd if you used on older Docker version < 29)
+
+```
+root = "/data/containerd-root" # set folder of your choice, must be fully empty / available for containerd
+```
+
 ## Configure k8s 
+
+if configuring a k8s node
 
 - execute Scaleway installation tool
 
