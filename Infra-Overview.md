@@ -400,3 +400,7 @@ Nothing yet
 ## athena18
 
 - [zimfarm](https://farm.openzim.org) worker at [FIT/BRNO](https://www.fit.vut.cz/)
+
+## rhys
+
+Promox host, running a github-runner VM for openZIM org and a github-runner VM for Kiwix org
