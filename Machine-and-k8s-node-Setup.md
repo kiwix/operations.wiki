@@ -1,4 +1,4 @@
-## Machine / VM setup
+## Basic Machine / VM setup
 
 - Setup a Debian host on a single partition
 - comment-out swap entries in /etc/fstab if machine is a k8s worker
