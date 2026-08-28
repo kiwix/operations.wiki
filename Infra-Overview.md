@@ -20,6 +20,8 @@ Last checked for accuracy: 2026-01-19
 | [`mwoffliner2b`](#mwoffliner2b) | standalone | `mwoffliner2.mwoffliner.eqiad1.wikimedia.cloud` | WM | `nova` | `g4.cores8.ram16.disk20` | 250 GB | 16G | - | Trixie | `/data` (250G) | - |
 | [`mwoffliner3b`](#mwoffliner3b) | standalone | `mwoffliner3.mwoffliner.eqiad1.wikimedia.cloud` | WM | `nova` | `g4.cores8.ram16.disk20` | 250 GB | 16G | - | Trixie | `/data` (250G) | - |
 | [`mwoffliner4b`](#mwoffliner4b) | standalone | `mwoffliner4.mwoffliner.eqiad1.wikimedia.cloud` | WM | `nova` | `g4.cores16.ram32.disk20` | 300 GB | 16G | - | Trixie | `/data` (300G) | - |
+| [`rhys`](#rhys) | standalone |  | Kelson cave | ? | ? | 1T | 8G | - | Trixie | `/data` (300G) | - |
+
 
 ```sh
 kubectl get pods --all-namespaces --field-selector metadata.namespace!=kube-system,metadata.namespace!=cert-manager,metadata.namespace!=grafana,metadata.namespace!=ingress-nginx,spec.nodeName=<NODE-ID-HERE>
