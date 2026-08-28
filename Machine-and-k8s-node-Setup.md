@@ -67,6 +67,24 @@ ls -l /data
 }
 ```
 
+- decide if systemd-journald default log strategy should be amended 
+
+By default on Debian (and many other distros), all systemd logs go to journald. And journald log volumes are capped by default.
+
+```
+from https://www.man7.org/linux/man-pages/man5/journald.conf.5.html
+
+SystemMaxUse= and RuntimeMaxUse= control how much disk space
+the journal may use up at most.  SystemKeepFree= and
+RuntimeKeepFree= control how much disk space systemd-journald
+shall leave free for other uses.  systemd-journald will
+respect both limits and use the smaller of the two values.
+
+The first pair defaults to 10% and the second to 15% of the
+size of the respective file system, but each of the calculated
+default values is capped to 4G.
+``` 
+
 ## Configure k8s 
 
 - execute Scaleway installation tool
