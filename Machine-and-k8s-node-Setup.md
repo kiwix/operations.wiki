@@ -54,7 +54,9 @@ ls -l /data
 
 - if not monitored as k8s node, [add basic monitoring](Monitor-any-server-basic-data-(disk,-cpu,-...))
 - add machine disks to [disk monitoring dashboard](https://kiwixorg.grafana.net/d/8ee7e349-af68-4aac-8eba-23c561cedbc0/disk-bytes-usage): [instructions](https://github.com/kiwix/operations/blob/main/grafana/snippets/disk-bytes-dashboard.md)
-- if not a k8s node but using docker, make sure to store its data in `/data` and rotate logs. Sample `/etc/docker/daemon.json`:
+- if not a k8s node but using docker
+
+Make sure to store its data in `/data` and rotate logs. Sample `/etc/docker/daemon.json`:
 
 ```json
 {
@@ -65,6 +67,12 @@ ls -l /data
     "max-file": "4"
   }
 }
+```
+
+Change containerd data folder in /etc/containerd/config.toml, by adding following line
+
+```
+root = "/data/containerd-root" # set folder of your choice, must be fully empty / available for containerd
 ```
 
 - decide if systemd-journald default log strategy should be amended 
