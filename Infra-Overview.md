@@ -13,7 +13,7 @@ Last checked for accuracy: 2026-01-19
 | [`services`](#services) | node (`services`) | `services.k8s.kiwix.org` | Dedibox | `DC5` | `Pro-5-S` | 3 x 250GB SSD | 32G | 300Mbps | Bullseye | `/` raid5 (463G) | 70€/m |
 | [`stats`](#stats) | node (`stats`) | `stats.k8s.kiwix.org` | Dedibox | `DC5` | `Pro-5-S-LE` | 2 x 250GB SSD | 32G | 300Mbps | Bullseye | `/` raid1 (237G) | 61€/m |
 | [`demo`](#demo) | standalone | `demonic.hotspot.kiwix.org` | Dedibox | `DC3` | `Start-1-L` | 2 x 1TB SSD | 16G | 300Mbps | Bullseye | `/data` raid0 (1.7T) | 20€/m |
-| [`hotspot-dl`](#hotspot-dl) | standalone | `scw.dl.hotspot.kiwix.org` | `PAR2` | `EM-L101X-SATA` | `2 x 6 TB HDD` | `96G` | 1Bbps | Trixie | `/data` raid0 (11T) | 44€/m |
+| [`hotspot-dl`](#hotspot-dl) | node (`hotspot-dl`) | `scw.dl.hotspot.kiwix.org` | `PAR2` | `EM-L101X-SATA` | `2 x 6 TB HDD` | `96G` | 1Bbps | Trixie | `/data` raid0 (11T) | 44€/m |
 | [`ondemand`](#ondemand) | standalone | `ondemand-worker.openzim.org` | GANDI | `FR-SD6` | `V-R12` | 245 GB | 12G | 300Mbps | Bullseye | `/data` (220G) | sponsored (42€/m) |
 | [`mwcurator-b`](#mwcurator-b) | standalone | `instance-mwcurator-b.mwoffliner.wmcloud.org` | WM | `nova` | `g4.cores8.ram32.disk20` | 300 GB | 32G | - | Trixie | `/data` (300G) | - |
 | [`mwoffliner1b`](#mwoffliner1b) | standalone | `mwoffliner1.mwoffliner.eqiad1.wikimedia.cloud` | WM | `nova` | `g4.cores8.ram16.disk20` | 300 GB | 16G | - | Trixie | `/data` (300G) | - |
