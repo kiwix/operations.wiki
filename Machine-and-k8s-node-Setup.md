@@ -61,8 +61,8 @@ ls -l /data
   "data-root": "/data/docker-root",
   "log-driver": "json-file",
   "log-opts": {
-    "max-size": "10m",
-    "max-file": "1"
+    "max-size": "1g",
+    "max-file": "4"
   }
 }
 ```
