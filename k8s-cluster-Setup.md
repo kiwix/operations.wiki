@@ -105,6 +105,25 @@ Check changelog at https://cert-manager.io/docs/releases/
 kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/<version>/cert-manager.yaml
 ```
 
+Patch deployments to run on proper node (`system` in snippet below):
+
+```
+for dep in cert-manager cert-manager-webhook cert-manager-cainjector; do
+  kubectl patch deployment $dep -n cert-manager --type=merge -p='
+  {
+    "spec": {
+      "template": {
+        "spec": {
+          "nodeSelector": {
+            "k8s.kiwix.org/role": "system"
+          }
+        }
+      }
+    }
+  }'
+done
+```
+
 Check certificate renewal is still working:
 
 ```
