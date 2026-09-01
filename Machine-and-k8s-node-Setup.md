@@ -148,6 +148,12 @@ kubectl label node NODENAME node-role.kubernetes.io/MYROLE=true
 kubectl label node NODENAME k8s.kiwix.org/role=MYROLE
 ```
 
+- set core services labels on node (⚠️ only if appropriate)
+
+```sh
+kubectl label node NODENAME k8s.kiwix.org/core-services=xxx # `primary` or `secondary`
+```
+
 - enable kubelet service
 
 ```
