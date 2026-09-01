@@ -46,6 +46,31 @@ kubectl get pods --namespace cert-manager
 ./create-superuser reg
 ```
 
+## Setting Core services affinity
+
+Some _core_ services (`CoreDNS`, `metrics-server`, `cert-manager`) are not bound to specific nodes by default but we don't want them to run on worker nodes.
+
+We thus rely on the following configuration based on specific node labels: `k8s.kiwix.org/core-services`: `primary` or `secondary`
+
+> [!WARNING]
+> You need to have at least one node with one of those services before running the script otherwise those essentials services will remain in Pending state.
+
+
+### Add label to identified nodes
+
+```sh
+kubectl label node NODE1 k8s.kiwix.org/core-services=primary
+kubectl label node NODE2 k8s.kiwix.org/core-services=secondary
+kubectl label node NODE3 k8s.kiwix.org/core-services=secondary
+```
+
+### Patch core services Deployments to set affinity
+
+```sh
+# runs kubectl comands
+./cluster-mgmt/node-affinity.sh
+```
+
 ## Upgrading Kubernetes
 
 ### Upgrade control plane
@@ -103,25 +128,6 @@ We are using static manifests. See doc at https://cert-manager.io/docs/installat
 Check changelog at https://cert-manager.io/docs/releases/
 ```
 kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/<version>/cert-manager.yaml
-```
-
-Patch deployments to run on proper node (`system` in snippet below):
-
-```
-for dep in cert-manager cert-manager-webhook cert-manager-cainjector; do
-  kubectl patch deployment $dep -n cert-manager --type=merge -p='
-  {
-    "spec": {
-      "template": {
-        "spec": {
-          "nodeSelector": {
-            "k8s.kiwix.org/role": "system"
-          }
-        }
-      }
-    }
-  }'
-done
 ```
 
 Check certificate renewal is still working:
