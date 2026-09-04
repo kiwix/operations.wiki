@@ -12,6 +12,7 @@ Last checked for accuracy: 2026-01-19
 | [`sisyphus`](#sisyphus) | standalone | `worker.zimit.kiwix.org` | Dedibox | `DC5` | `Start-2-M-SSD` | 1 x 250GB SSD | 16G | 250Mbps | Bookworm | `/` (237G) | 27€/m |
 | [`services`](#services) | node (`services`) | `services.k8s.kiwix.org` | Dedibox | `DC5` | `Pro-5-S` | 3 x 250GB SSD | 32G | 300Mbps | Bullseye | `/` raid5 (463G) | 70€/m |
 | [`stats`](#stats) | node (`stats`) | `stats.k8s.kiwix.org` | Dedibox | `DC5` | `Pro-5-S-LE` | 2 x 250GB SSD | 32G | 300Mbps | Bullseye | `/` raid1 (237G) | 61€/m |
+| [`stats`](#stats) | node (`stats`) | `stats.k8s.kiwix.org` | Scaleway | `PAR 2` | `EM-A116X-SSD` | 2 x 1.02T SSD | 32G | 1Gbps | Trixie | `/` raid1 (100G) `/data` raid1 (900G) | 28€/m |
 | [`demo`](#demo) | standalone | `demonic.hotspot.kiwix.org` | Dedibox | `DC3` | `Start-1-L` | 2 x 1TB SSD | 16G | 300Mbps | Bullseye | `/data` raid0 (1.7T) | 20€/m |
 | [`hotspot-dl`](#hotspot-dl) | node (`hotspot-dl`) | `scw.dl.hotspot.kiwix.org` | `PAR2` | `EM-L101X-SATA` | `2 x 6 TB HDD` | `96G` | 1Bbps | Trixie | `/data` raid0 (11T) | 44€/m |
 | [`ondemand`](#ondemand) | standalone | `ondemand-worker.openzim.org` | GANDI | `FR-SD6` | `V-R12` | 245 GB | 12G | 300Mbps | Bullseye | `/data` (220G) | sponsored (42€/m) |
