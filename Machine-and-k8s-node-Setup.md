@@ -106,6 +106,22 @@ root = "/data/containerd-root" # set folder of your choice, must be fully empty 
 
 if configuring a k8s node
 
+- install `iptables` package since this is a requirement for our `kilo` CNI: 
+
+```
+apt install -y iptables
+
+```
+
+- add custom module loading definition to ensure `nf_conntrack` module is automatically loaded in the kernel (this is a dependency of `kube-proxy` ; as a precaution, I recommend to add 
+
+```
+tee /etc/modules-load.d/kubeproxy.conf <<EOF
+nf_conntrack
+nf_tables
+EOF
+```
+
 - execute Scaleway installation tool
 
 (below is a copy of [Scaleway procedure](https://www.scaleway.com/en/docs/containers/kubernetes/how-to/edit-kosmos-cluster/)
