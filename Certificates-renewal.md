@@ -24,3 +24,6 @@ Merchant Domains for `kiwix.org` is a file to store on website:
 1. Click verify
 1. Download the new certificate
 1. Upload it to kiwix.org website via SCP to `GET/wordpress/.well-know/` (overwrite)
+
+> [!NOTE]
+> It's only valid for 2 months! Apple still sends email 30d, 14d, 7d and 3d before expiration.
