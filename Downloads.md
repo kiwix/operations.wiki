@@ -137,11 +137,11 @@ The fastest way to hack on the Catalog is to retrieve it completely:
 
 [`lb.download.kiwix.org/zim/`](https://lb.download.kiwix.org/zim/) is a *load-balancer*. The server itself does not have access to the ZIM files but redirects each request to *the most appropriate* mirror.
 
-The are **currently 10 active mirrors** but when requesting a file all of them **may not be candidates to serve you**. The [code](https://github.com/kiwix/minibrain/blob/main/server/mod_mirrorbrain/mod_mirrorbrain.c) considers which mirror has the file you request of course, if it is currently online and then checks if your IP+Location are within their serving list. Some mirrors are dedicated to specific countries, some to continents, etc. In general, if there's a mirror in your country, it will serve your requests.
+The are **currently 13 active mirrors** but when requesting a file all of them **may not be candidates to serve you**. The [code](https://github.com/kiwix/minibrain/blob/main/server/mod_mirrorbrain/mod_mirrorbrain.c) considers which mirror has the file you request of course, if it is currently online and then checks if your IP+Location are within their serving list. Some mirrors are dedicated to specific countries, some to continents, etc. In general, if there's a mirror in your country, it will serve your requests.
 
 The *current* list of mirrors is available at [`mirrors.json`](https://lb.download.kiwix.org/mirrors.json).
 
-Mirrors that *could* serve you are then sorted by their **score**. The score is based on how fast it usually is (median) to download from this mirror from all the countries it is serving. [mirrors-qa](https://mirrors-qa.kiwix.org/) provides this data.
+Mirrors that *could* serve you are then sorted by their **score** (and randomness). The score is based on how fast it usually is (median) to download from this mirror from all the countries it is serving. [mirrors-qa](https://mirrors-qa.kiwix.org/) provides this data.
 
 > [!NOTE]
 >
@@ -160,6 +160,7 @@ Each file served by the load-balancer is accompanied by metadata.
 | [`.btih`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim.btih) | [BitTorrent](https://en.wikipedia.org/wiki/BitTorrent) info hash (hex) |
 | [`.torrent`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim.torrent) | [BitTorrent](https://en.wikipedia.org/wiki/BitTorrent) file, including metadata and pieces digests |
 | [`.magnet`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim.magnet) | [BitTorrent](https://en.wikipedia.org/wiki/BitTorrent) [magnet](https://en.wikipedia.org/wiki/Magnet_URI_scheme) link including BTIH, load-balancer URL as webseed and all available mirrors as webseed |
+| [`.lb`](https://lb.download.kiwix.org/zim/mali-pour-les-nuls_fr_all.zim.lb) | JSON endpoint listing file metadata and list of mirrors offering it (might require a `confirmed=yes` cookie) |
 
 ### BitTorrent
 
@@ -169,7 +170,7 @@ We are in the process (June 2026) of integrating BitTorrent directly into Kiwix 
 
 #### Tracker
 
-Our torrents are all announced on `udp://tracker.openzim.org:6969/announce`. This [tracker](https://en.wikipedia.org/wiki/BitTorrent_tracker) uses a whitelist which only accepts torrents from the Kiwix Catalog (it queries the OPDS API then the `.btih` endpoints to build the list).
+Our torrents are all announced on `udp://tracker.openzim.org:6969/announce`. This [tracker](https://en.wikipedia.org/wiki/BitTorrent_tracker) uses a [whitelist](https://lb.download.kiwix.org/well-known/btihs.txt) (might require a `confirmed=yes` cookie) which only accepts torrents from the Kiwix Catalog (it considers all infohashes of files known to the load-balancer).
 
 Torrents also registers to the following DHT Nodes:
 
