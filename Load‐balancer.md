@@ -293,7 +293,7 @@ VALUES
 - LB is able to serve it
 - mirrors syncs it at their own schedule
 
-ATM, this works because all of this happens fairly quickly but ideally [cms#103](https://github.com/openzim/cms/issues/103) should ensure that we publish only once it's on `x` mirrors.
+CMS does not exposes new ZIM into the Catalog until some conditions are met. ATM it's two worldwide mirrors serving it.
 
 ## What if hashes are wrong in DB?
 
@@ -305,22 +305,24 @@ ATM, this works because all of this happens fairly quickly but ideally [cms#103]
 rm -f /data/hashes/zim/wikipedia/wikipedia_en_bad_maxi-2026-01.zim
 ```
 
-## What happens when `SRV-M` (master mirror) goes down?
+## What happens when `SRV-M` (master) goes down?
 
-- `⚠️` **Pause the CMS**. Because of [cms#103](https://github.com/openzim/cms/issues/103), new ZIM are exposed without being available
 - `❗` Kiwix and openZIM releases and nightlies are broken.
 - `❗` binaries dropbox is broken. Jobs depending on it (`kiwix-build` mostly) would fail.
-- `❗` In-progress downloads from the mirror are interrupted.
 - `OK` New files are not transferred to `SRV-M` 
 - `OK` Mirrors are not getting new files
 - `OK` fakesync is not updating so lb is still showing previous files
 - `OK` probes and scans continue to work
 - `OK` makehashes computes and records hashes for new file
 
+## What happens when `SRV-R` (Kiwix mirror) goes down?
+
+- `❗` In-progress downloads from the mirror are interrupted.
+- `❗` Requests not servable by other mirrors would fail (it's a fallback).
+
 ## What happens when `SRV-B` (browser server) goes down?
 
 - `OK` No new ZIM arrive
-- `⚠️` Files just added but without hash (had time to sync to SRV-M but not to hash –– unlikely) wont be avail in LB but might be in Catalog ([cms#103](https://github.com/openzim/cms/issues/103))
 - `❗` Several non-lb services down: archives-dl, wp1, browse, staging, zimfarm upload, zimfarm-watcher, hotspot-drive, etc
 
 ## What happens when `SRV-S` (dl-services server) goes down?
