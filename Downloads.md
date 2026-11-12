@@ -8,14 +8,14 @@
 
 | Files | Location | Server |
 | ---  | --- | --- |
-| Kiwix releases | [https://mirror.download.kiwix.org/release/](https://mirror.download.kiwix.org/release/) | `SRV-M` |
-| Kiwix nightly | [https://mirror.download.kiwix.org/nightly/](https://mirror.download.kiwix.org/nightly/) | `SRV-M` |
+| Kiwix releases | [https://master.download.kiwix.org/release/](https://master.download.kiwix.org/release/) | `SRV-M` |
+| Kiwix nightly | [https://master.download.kiwix.org/nightly/](https://master.download.kiwix.org/nightly/) | `SRV-M` |
 | Kiwix archives | [https://archive.download.kiwix.org/](https://archive.download.kiwix.org/) | `SRV-B` |
 | openZIM releases | [https://download.openzim.org/release/](https://download.openzim.org/release/) | `SRV-M` |
 | openZIM nightly | [https://download.openzim.org/nightly/](https://download.openzim.org/nightly/) | `SRV-M` |
 | openZIM wp1 | [https://wp1.download.openzim.org/](https://wp1.download.openzim.org/) | `SRV-B` |
 | ZIM files | [https://lb.download.kiwix.org/zim/](https://lb.download.kiwix.org/zim/) | `SRV-S` (load-balancer, no files) |
-| ZIM files | [https://mirror.download.kiwix.org/zim/](https://mirror.download.kiwix.org/zim/) | `SRV-M` (our mirror) |
+| ZIM files | [https://mirror.download.kiwix.org/zim/](https://mirror.download.kiwix.org/zim/) | `SRV-R` (our mirror) |
 
 Except for the ZIM Catalog (see below), all those download services are simple nginx HTTP servers running on said server.
 
@@ -30,8 +30,8 @@ Except for the ZIM Catalog (see below), all those download services are simple n
 There are **permalinks for all releases**, in the form of `/release/{folder}/{versionless-filename}` redirecting to the last version of the matching file.
 
 ```sh
-❯ curl -s -I https://mirror.download.kiwix.org/release/kiwix-desktop-macos/kiwix-macos.dmg |grep location
-location: https://mirror.download.kiwix.org/release/kiwix-macos/kiwix-macos_3.15.1.dmg
+❯ curl -s -I https://master.download.kiwix.org/release/kiwix-desktop-macos/kiwix-macos.dmg |grep location
+location: https://master.download.kiwix.org/release/kiwix-macos/kiwix-macos_3.15.1.dmg
 ```
 
 > [!WARNING]
@@ -43,22 +43,25 @@ For instance, up to Kiwix Android 3.13.0, the APK filename was `kiwix-{version}.
 
 ```sh
 # prior to manual fix
-❯ curl -s -I https://mirror.download.kiwix.org/release/kiwix-android/kiwix.apk |grep location
-location: https://mirror.download.kiwix.org/release/kiwix-android/kiwix-3.13.0.apk
+❯ curl -s -I https://master.download.kiwix.org/release/kiwix-android/kiwix.apk |grep location
+location: https://master.download.kiwix.org/release/kiwix-android/kiwix-3.13.0.apk
 
 # after the manual fix
-❯ curl -s -I https://mirror.download.kiwix.org/release/kiwix-android/kiwix.apk |grep location
-location: https://mirror.download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-v3.14.1.apk
+❯ curl -s -I https://master.download.kiwix.org/release/kiwix-android/kiwix.apk |grep location
+location: https://master.download.kiwix.org/release/kiwix-android/org.kiwix.kiwixmobile.standalone-v3.14.1.apk
 ```
 
 Both Kiwix and openZIM releases includes **statically generated md5 files** (at `{filename}.md5`) from time of upload.
 
 ```sh
-❯ curl -s $(curl -I -Ls -o /dev/null -w %{url_effective} https://mirror.download.kiwix.org/release/kiwix-desktop-macos/kiwix-macos.dmg).md5
+❯ curl -s $(curl -I -Ls -o /dev/null -w %{url_effective} https://master.download.kiwix.org/release/kiwix-desktop-macos/kiwix-macos.dmg).md5
 d8b5a7b9116088ece27a0e66d51ac704  kiwix-macos_3.15.1.dmg
 ```
 
-All releases are also available **via FTP and rsync** (see Catalog below).
+All releases are also available **via FTP and rsync**.
+
+- `ftp://master.download.kiwix.org/`
+- `rsync://master.download.kiwix.org/download.kiwix.org/`
 
 # Nightly builds
 
@@ -92,6 +95,9 @@ location: https://wp1.download.openzim.org/enwiki_2026-06/customs/computer.tsv
 
 The [Kiwix Catalog](https://get.kiwix.org/solutions/catalog/) is the collection of ZIM files that are publicly available and integrated into Kiwix readers.
 
+> [!NOTE]
+> There's now a [Community Library](https://browse.community.library.kiwix.org) with a different status for now. [Learn more](https://wiki.openzim.org/wiki/Contribute_a_ZIM_file)
+
 ## Browsing
 
 Our recommended way for end-users to browse the catalog is either in-app or via the [Browse Library web service](https://browse.library.kiwix.org).
@@ -99,14 +105,10 @@ Our recommended way for end-users to browse the catalog is either in-app or via 
 If you prefer to **explore the file tree**, you can do so via:
 
 - HTTP at [https://lb.download.kiwix.org/zim/](https://lb.download.kiwix.org/zim/), using nginx's autoindex.
-- FTP at [ftp://master.download.kiwix.org/zim/](ftp://master.download.kiwix.org/zim/).
-- Rsync at [rsync://master.download.kiwix.org/download.kiwix.org/zim/](rsync://master.download.kiwix.org/download.kiwix.org/zim/)
+- FTP at [ftp://mirror.download.kiwix.org/zim/](ftp://mmirror.download.kiwix.org/zim/).
+- Rsync at [`rsync://mirror.download.kiwix.org/download.kiwix.org/zim/`](rsync://mirror.download.kiwix.org/download.kiwix.org/zim/).
 
 > [!NOTE]
->
-> Both FTP and Rsync give access to Kiwix and openZIM releases and nightlies in addition to ZIM files.
-> - FTP: `ftp://master.download.kiwix.org/`
-> - Rsync: `rsync://master.download.kiwix.org/download.kiwix.org/`
 >
 > Rsync server limits the number of concurrent anonymous connections (1 at the moment) so you might have to wait for a slot to free up.
 
@@ -137,7 +139,7 @@ The fastest way to hack on the Catalog is to retrieve it completely:
 
 [`lb.download.kiwix.org/zim/`](https://lb.download.kiwix.org/zim/) is a *load-balancer*. The server itself does not have access to the ZIM files but redirects each request to *the most appropriate* mirror.
 
-The are **currently 13 active mirrors** but when requesting a file all of them **may not be candidates to serve you**. The [code](https://github.com/kiwix/minibrain/blob/main/server/mod_mirrorbrain/mod_mirrorbrain.c) considers which mirror has the file you request of course, if it is currently online and then checks if your IP+Location are within their serving list. Some mirrors are dedicated to specific countries, some to continents, etc. In general, if there's a mirror in your country, it will serve your requests.
+The are **currently 14 active mirrors** but when requesting a file all of them **may not be candidates to serve you**. The [code](https://github.com/kiwix/minibrain/blob/main/server/mod_mirrorbrain/mod_mirrorbrain.c) considers which mirror has the file you request of course, if it is currently online and then checks if your IP+Location are within their serving list. Some mirrors are dedicated to specific countries, some to continents, etc. In general, if there's a mirror in your country, it will serve your requests.
 
 The *current* list of mirrors is available at [`mirrors.json`](https://lb.download.kiwix.org/mirrors.json).
 
