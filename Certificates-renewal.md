@@ -42,3 +42,19 @@ For Apple Pay, via Stripe, expires after about 2years.
 1. Upload it to the Stripe wizard popup and confirm
 1. Go back to the certificate on Apple and choose to Activate.
 
+## Apple Pay Merchant Identity Certificate
+
+1. go to [Apple Certificates](https://developer.apple.com/account/resources/certificates/add) and Add one
+1. Select Apple Pay Merchant Identity Certificate
+1. Select the Merchant ID
+1. Generate a CSR in Keychain Access
+1. Upload the CSR
+1. Download the new Certificate
+1. Open the certificate with Keychain Access and export the p12 containing both ([help](https://github.com/kiwix/kiwix-apple/wiki/Certificates-renewal#creating-a-certificate-gui-way))
+1. Export both the certificate and the key into different PEM files
+1. Update the `APPLEPAY_MERCHANT_CERTIFICATE` and `APPLEPAY_MERCHANT_CERTIFICATE_KEY` values in the [donation-api](https://github.com/kiwix/donation-portal)'s **secrets** in [ops/donation/api](https://github.com/kiwix/operations/tree/main/donation/api)
+
+```sh
+openssl pkcs12 -in merchant.org.kiwix.apple_2026.p12 -out merchant.org.kiwix.apple_2026.crt.pem -clcerts -nokeys
+openssl pkcs12 -in merchant.org.kiwix.apple_2026.p12 -out merchant.org.kiwix.apple_2026.key.pem -nocerts -nodes
+```
