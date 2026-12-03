@@ -27,3 +27,18 @@ Merchant Domains for `kiwix.org` is a file to store on website:
 
 > [!NOTE]
 > It's only valid for 2 months! Apple still sends email 30d, 14d, 7d and 3d before expiration.
+
+## Apple Pay Payment Processing
+
+For Apple Pay, via Stripe, expires after about 2years.
+
+1. Go to [Stripe's Apple Pay Settings (configure iOS certificates)](https://dashboard.stripe.com/acct_1D6fYvFwbeEkT850/settings/payments/apple_pay)
+1. Add new application
+1. Download the generated CSR file and click continue in the popup
+1. As instructed by the popup, go to [Apple Certificates](https://developer.apple.com/account/resources/certificates/add) and Add one
+1. Select Apple Pay Payment Processing Certificate then pick the merchant then choose again to create an Apple Pay Payment Processing Certificate
+1. Upload the CSR downloaded from Stripe
+1. Download the generated Certificate from Apple
+1. Upload it to the Stripe wizard popup and confirm
+1. Go back to the certificate on Apple and choose to Activate.
+
